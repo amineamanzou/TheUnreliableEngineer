@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Mon année 2026 : ce qui a bougé et ce qui n’a pas bougé</title>
+  <desc id="desc">À gauche, ce qui a bougé en 2026 : ma façon de travailler avec le développement agentic, ma croyance sur le vibe coding, ma posture de freelance. À droite, ce qui n’a pas bougé : le métier, les comportements entre personnes, les basiques de sécurité.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <rect x="72" y="64" width="250" height="48" rx="8" fill="#ffd447"/>
+  <text x="96" y="98" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="29" font-weight="800">BILAN 2026</text>
+  <text x="72" y="158" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">Mon année, rangée en deux colonnes.</text>
+  <text x="90" y="236" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="start">CE QUI A BOUGÉ</text>
+  <text x="860" y="236" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="start">CE QUI N’A PAS BOUGÉ</text>
+  <path d="M775 210V700" stroke="#3a3a3a" stroke-width="3" stroke-dasharray="6 10"/>
+  <rect x="90" y="262" width="620" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="90" y="262" width="18" height="126" rx="8" fill="#2faa67"/>
+  <text x="136" y="316" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Ma façon de travailler</text>
+  <text x="136" y="356" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">le développement agentic</text>
+  <rect x="90" y="412" width="620" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="90" y="412" width="18" height="126" rx="8" fill="#2faa67"/>
+  <text x="136" y="466" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Ma croyance sur le vibe coding</text>
+  <text x="136" y="506" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">des gens compétents s’y sont mis</text>
+  <rect x="90" y="562" width="620" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="90" y="562" width="18" height="126" rx="8" fill="#2faa67"/>
+  <text x="136" y="616" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Ma posture de freelance</text>
+  <text x="136" y="656" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">visible, toujours à l’écoute du marché</text>
+  <rect x="860" y="262" width="650" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="860" y="262" width="18" height="126" rx="8" fill="#e22b2b"/>
+  <text x="906" y="316" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Le métier</text>
+  <text x="906" y="356" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">inertie, résistance au changement</text>
+  <rect x="860" y="412" width="650" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="860" y="412" width="18" height="126" rx="8" fill="#e22b2b"/>
+  <text x="906" y="466" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Les comportements entre personnes</text>
+  <text x="906" y="506" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">toxicité, politique avant le bon sens</text>
+  <rect x="860" y="562" width="650" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="860" y="562" width="18" height="126" rx="8" fill="#e22b2b"/>
+  <text x="906" y="616" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Les basiques de sécurité</text>
+  <text x="906" y="656" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">VPN peu robuste, mots de passe en clair</text>
+  <rect x="470.0" y="740" width="660" height="52" rx="8" fill="#ffd447"/>
+  <text x="800" y="776" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">REMPLACÉS PAR LES PLUS ÉLASTIQUES</text>
+  <text x="800" y="838" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle">Pas par l’IA.</text>
+</svg>
