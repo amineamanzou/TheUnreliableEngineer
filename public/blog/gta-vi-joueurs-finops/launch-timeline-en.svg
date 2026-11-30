@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">The GTA VI launch on the PlayStation Network side</title>
+  <desc id="desc">876 reports on November 18 around 6 p.m. GMT, the game opening in the United States on the 19th at 5 a.m. GMT, a peak above 8,900 reports ten minutes later, then Sony’s message, with no cause announced.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <rect x="72" y="64" width="440" height="48" rx="8" fill="#ffd447"/>
+  <text x="96" y="98" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="29" font-weight="800">NOVEMBER 18 → 19, 2026</text>
+  <text x="72" y="158" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">Reports climb before the status page moves.</text>
+  <path d="M140 430H1460" fill="none" stroke="#f4efe5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M660 430L720 400L780 460L840 400L900 460L990 410" fill="none" stroke="#e22b2b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="250" cy="430" r="26" fill="#ffd447" stroke="#f4efe5" stroke-width="7"/>
+  <text x="250" y="350" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Nov 18 · ~6 p.m.</text>
+  <text x="250" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">876 reports</text>
+  <text x="250" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">status still green</text>
+  <circle cx="660" cy="430" r="26" fill="#2faa67" stroke="#f4efe5" stroke-width="7"/>
+  <text x="660" y="350" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Nov 19 · 5:00 a.m.</text>
+  <text x="660" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Game opens</text>
+  <text x="660" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">in the United States</text>
+  <circle cx="990" cy="430" r="26" fill="#e22b2b" stroke="#f4efe5" stroke-width="7"/>
+  <text x="990" y="350" fill="#ff6b6b" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">5:10 a.m.</text>
+  <text x="990" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Peak: 8,900+</text>
+  <text x="990" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">reports</text>
+  <circle cx="1340" cy="430" r="26" fill="#ffd447" stroke="#f4efe5" stroke-width="7"/>
+  <text x="1340" y="350" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">5:33 a.m.</text>
+  <text x="1340" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Sony’s message</text>
+  <text x="1340" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">then “fixed”</text>
+  <rect x="580.0" y="672" width="440" height="52" rx="8" fill="#ffd447"/>
+  <text x="800" y="708" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="middle">CAUSE ANNOUNCED: NONE</text>
+  <text x="800" y="776" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle">Times in GMT. Downdetector reports as cited by IBTimes and Digit.</text>
+</svg>
