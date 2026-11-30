@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Le lancement de GTA VI côté PlayStation Network</title>
+  <desc id="desc">876 signalements le 18 novembre vers 18 h GMT, ouverture du jeu aux États-Unis le 19 à 5 h GMT, pic à plus de 8 900 signalements dix minutes plus tard, puis message de Sony, sans cause annoncée.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <rect x="72" y="64" width="420" height="48" rx="8" fill="#ffd447"/>
+  <text x="96" y="98" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="29" font-weight="800">18 → 19 NOVEMBRE 2026</text>
+  <text x="72" y="158" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">Les signalements montent avant que la page de statut ne bouge.</text>
+  <path d="M140 430H1460" fill="none" stroke="#f4efe5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M660 430L720 400L780 460L840 400L900 460L990 410" fill="none" stroke="#e22b2b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="250" cy="430" r="26" fill="#ffd447" stroke="#f4efe5" stroke-width="7"/>
+  <text x="250" y="350" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">18 nov. · ~18 h</text>
+  <text x="250" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">876 signalements</text>
+  <text x="250" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">statut encore au vert</text>
+  <circle cx="660" cy="430" r="26" fill="#2faa67" stroke="#f4efe5" stroke-width="7"/>
+  <text x="660" y="350" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">19 nov. · 05 h 00</text>
+  <text x="660" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Ouverture du jeu</text>
+  <text x="660" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">aux États-Unis</text>
+  <circle cx="990" cy="430" r="26" fill="#e22b2b" stroke="#f4efe5" stroke-width="7"/>
+  <text x="990" y="350" fill="#ff6b6b" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">05 h 10</text>
+  <text x="990" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Pic : + de 8 900</text>
+  <text x="990" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">signalements</text>
+  <circle cx="1340" cy="430" r="26" fill="#ffd447" stroke="#f4efe5" stroke-width="7"/>
+  <text x="1340" y="350" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">05 h 33</text>
+  <text x="1340" y="520" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Message de Sony</text>
+  <text x="1340" y="556" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle">puis « réglé »</text>
+  <rect x="565.0" y="672" width="470" height="52" rx="8" fill="#ffd447"/>
+  <text x="800" y="708" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="middle">CAUSE ANNONCÉE : AUCUNE</text>
+  <text x="800" y="776" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle">Heures GMT. Signalements Downdetector cités par IBTimes et Digit.</text>
+</svg>

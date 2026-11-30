@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Où tourne quoi dans mon outil</title>
+  <desc id="desc">L’iPhone et la montre captent le micro, le Mac fait la transcription, la séparation des voix et l’analyse en local, et le cloud reste une option sur invitation avec la clé de l’utilisateur.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <rect x="72" y="64" width="310" height="48" rx="8" fill="#ffd447"/>
+  <text x="96" y="98" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="29" font-weight="800">OÙ TOURNE QUOI</text>
+  <text x="72" y="158" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">L’audio reste sur mes appareils. Le cloud est une option, pas le chemin par défaut.</text>
+  <rect x="80" y="280" width="330" height="300" rx="22" fill="#f4efe5"/>
+  <rect x="80" y="280" width="330" height="70" rx="22" fill="#111" stroke="#f4efe5" stroke-width="4"/>
+  <text x="245.0" y="326" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">IPHONE + WATCH</text>
+  <text x="245.0" y="398" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Capture du micro</text>
+  <text x="245.0" y="436" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Pas de bot</text>
+  <text x="245.0" y="474" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">dans la réunion</text>
+  <rect x="590" y="240" width="420" height="380" rx="22" fill="#f4efe5"/>
+  <rect x="590" y="240" width="420" height="70" rx="22" fill="#111" stroke="#f4efe5" stroke-width="4"/>
+  <text x="800.0" y="286" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">MAC</text>
+  <text x="800.0" y="358" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Transcription · Whisper</text>
+  <text x="800.0" y="396" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Qui parle quand · pyannote</text>
+  <text x="800.0" y="434" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Analyse · Qwen en local</text>
+  <text x="800.0" y="472" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Bibliothèque privée</text>
+  <rect x="670.0" y="540" width="260" height="56" rx="28" fill="#2faa67"/>
+  <text x="800" y="577" fill="#fff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="800" text-anchor="middle">mode privé</text>
+  <rect x="1190" y="280" width="330" height="300" rx="22" fill="#f4efe5"/>
+  <rect x="1190" y="280" width="330" height="70" rx="22" fill="#3a3a3a" stroke="#f4efe5" stroke-width="4"/>
+  <text x="1355.0" y="326" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">CLOUD · OPTION</text>
+  <text x="1355.0" y="398" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Import sur invitation</text>
+  <text x="1355.0" y="436" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Avec la clé de modèle</text>
+  <text x="1355.0" y="474" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">de l’utilisateur</text>
+  <path d="M425 430H545" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M541 410L575 430L541 450Z" fill="#ffd447"/>
+  <text x="500" y="395" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">fichier audio</text>
+  <path d="M1025 430H1145" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round" stroke-dasharray="18 14"/>
+  <path d="M1141 410L1175 430L1141 450Z" fill="#ffd447"/>
+  <text x="1100" y="395" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">si on le choisit</text>
+  <text x="800" y="760" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle">Tant que je n’ai pas confirmé un nom, un intervenant reste « Voix 1 » ou « Voix 2 ».</text>
+</svg>
