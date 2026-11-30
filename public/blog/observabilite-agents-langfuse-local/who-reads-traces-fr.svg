@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Qui lit les traces de mes agents</title>
+  <desc id="desc">Trois agents, Codex, Pi et Claude Code, envoient leurs traces à un OpenTelemetry Collector, puis à un Langfuse en local sur mon Mac. Les traces sont lues par des agents et par un juge qui passe toutes les deux minutes. J’ouvre l’interface presque jamais, et la décision reste chez moi.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <rect x="72" y="64" width="470" height="48" rx="8" fill="#ffd447"/>
+  <text x="96" y="98" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="29" font-weight="800">OBSERVABILITÉ DES AGENTS</text>
+  <text x="72" y="158" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">Les traces arrivent chez moi. Ce sont des agents qui les lisent.</text>
+  <rect x="70" y="220" width="310" height="290" rx="22" fill="#f4efe5"/>
+  <rect x="70" y="220" width="310" height="70" rx="22" fill="#111" stroke="#f4efe5" stroke-width="4"/>
+  <text x="225.0" y="266" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">MES AGENTS</text>
+  <text x="225.0" y="338" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Codex : hooks</text>
+  <text x="225.0" y="376" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Pi : extension native</text>
+  <text x="225.0" y="414" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Claude Code : traces</text>
+  <text x="225.0" y="452" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">natives, via la factory</text>
+  <path d="M388 365.0H412" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M408 345.0L442 365.0L408 385.0Z" fill="#ffd447"/>
+  <rect x="450" y="220" width="310" height="290" rx="22" fill="#f4efe5"/>
+  <rect x="450" y="220" width="310" height="70" rx="22" fill="#111" stroke="#f4efe5" stroke-width="4"/>
+  <text x="605.0" y="266" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">COLLECTEUR</text>
+  <text x="605.0" y="338" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">OpenTelemetry Collector</text>
+  <text x="605.0" y="376" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">copie locale en JSONL</text>
+  <text x="605.0" y="414" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">filtre côté factory</text>
+  <path d="M768 365.0H792" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M788 345.0L822 365.0L788 385.0Z" fill="#ffd447"/>
+  <rect x="830" y="220" width="310" height="290" rx="22" fill="#f4efe5"/>
+  <rect x="830" y="220" width="310" height="70" rx="22" fill="#111" stroke="#f4efe5" stroke-width="4"/>
+  <text x="985.0" y="266" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">LANGFUSE LOCAL</text>
+  <text x="985.0" y="338" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">sur mon Mac</text>
+  <text x="985.0" y="376" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">boucle locale</text>
+  <text x="985.0" y="414" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">traces uniquement</text>
+  <path d="M1148 365.0H1172" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1168 345.0L1202 365.0L1168 385.0Z" fill="#ffd447"/>
+  <rect x="1210" y="220" width="310" height="290" rx="22" fill="#f4efe5"/>
+  <rect x="1210" y="220" width="310" height="70" rx="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="4"/>
+  <text x="1365.0" y="266" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">QUI LIT</text>
+  <text x="1365.0" y="338" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">des agents</text>
+  <text x="1365.0" y="376" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">un juge, toutes</text>
+  <text x="1365.0" y="414" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">les deux minutes</text>
+  <path d="M985.0 520V564" fill="none" stroke="#8a8a8a" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 12"/>
+  <path d="M965.0 560L985.0 590L1005.0 560Z" fill="#8a8a8a"/>
+  <rect x="770.0" y="592" width="430" height="56" rx="28" fill="#3a3a3a"/>
+  <text x="985.0" y="629" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="800" text-anchor="middle">L’INTERFACE : PRESQUE JAMAIS</text>
+  <path d="M1365.0 520V564" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1345.0 560L1365.0 590L1385.0 560Z" fill="#ffd447"/>
+  <rect x="1215.0" y="592" width="300" height="56" rx="28" fill="#2faa67"/>
+  <text x="1365.0" y="629" fill="#fff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="800" text-anchor="middle">MOI : JE DÉCIDE</text>
+  <text x="1365.0" y="682" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="19" font-weight="500" text-anchor="middle">file de tri, 1 ticket par jour au plus</text>
+  <rect x="500.0" y="740" width="600" height="52" rx="8" fill="#ffd447"/>
+  <text x="800" y="776" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">24 SCORES SUR 45 : INDÉTERMINÉ</text>
+  <text x="800" y="838" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle">Industrialiser ne veut pas dire que tout est lu.</text>
+</svg>
