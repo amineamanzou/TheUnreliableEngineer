@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">My 2026: what moved and what did not</title>
+  <desc id="desc">On the left, what moved in 2026: the way I work with agentic development, my belief about vibe coding, my stance as a freelancer. On the right, what did not move: the trade, behaviour between people, security basics.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <rect x="72" y="64" width="310" height="48" rx="8" fill="#ffd447"/>
+  <text x="96" y="98" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="29" font-weight="800">2026 IN REVIEW</text>
+  <text x="72" y="158" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">My year, sorted into two columns.</text>
+  <text x="90" y="236" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="start">WHAT MOVED</text>
+  <text x="860" y="236" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="start">WHAT DID NOT MOVE</text>
+  <path d="M775 210V700" stroke="#3a3a3a" stroke-width="3" stroke-dasharray="6 10"/>
+  <rect x="90" y="262" width="620" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="90" y="262" width="18" height="126" rx="8" fill="#2faa67"/>
+  <text x="136" y="316" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">The way I work</text>
+  <text x="136" y="356" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">agentic development</text>
+  <rect x="90" y="412" width="620" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="90" y="412" width="18" height="126" rx="8" fill="#2faa67"/>
+  <text x="136" y="466" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">My belief about vibe coding</text>
+  <text x="136" y="506" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">competent people got into it</text>
+  <rect x="90" y="562" width="620" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="90" y="562" width="18" height="126" rx="8" fill="#2faa67"/>
+  <text x="136" y="616" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">My stance as a freelancer</text>
+  <text x="136" y="656" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">visible, always listening to the market</text>
+  <rect x="860" y="262" width="650" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="860" y="262" width="18" height="126" rx="8" fill="#e22b2b"/>
+  <text x="906" y="316" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">The trade</text>
+  <text x="906" y="356" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">inertia, resistance to change</text>
+  <rect x="860" y="412" width="650" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="860" y="412" width="18" height="126" rx="8" fill="#e22b2b"/>
+  <text x="906" y="466" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Behaviour between people</text>
+  <text x="906" y="506" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">toxicity, politics before common sense</text>
+  <rect x="860" y="562" width="650" height="126" rx="16" fill="#f4efe5" stroke="#111" stroke-width="3"/>
+  <rect x="860" y="562" width="18" height="126" rx="8" fill="#e22b2b"/>
+  <text x="906" y="616" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="800" text-anchor="start">Security basics</text>
+  <text x="906" y="656" fill="#3a3a3a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">weak VPN login, plain-text passwords</text>
+  <rect x="510.0" y="740" width="580" height="52" rx="8" fill="#ffd447"/>
+  <text x="800" y="776" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">REPLACED BY THE MOST ELASTIC</text>
+  <text x="800" y="838" fill="#f4efe5" font-family="Epilogue, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle">Not by AI.</text>
+</svg>
