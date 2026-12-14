@@ -265,3 +265,10 @@ test('Actions masks the frozen RUM endpoint and keeps it out of release configur
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('review proof accepts exactly gpt-6.1-sol or gpt-6.2-sol with high effort, approval and candidate head', () => {
+  const withReview = review => { const p = payload(); p.review = { ...p.review, ...review }; return envelope(p); };
+  for (const model of ['gpt-6.1-sol', 'gpt-6.2-sol']) assert.doesNotThrow(() => verify(withReview({ model })));
+  for (const model of [['gpt-6.2-sol'], ['gpt-6.1-sol'], 'gpt-6.2-sol ', ' gpt-6.2-sol', 'GPT-6.2-SOL', 'gpt-6.2', 'gpt-6.3-sol', 'gpt-6.0-sol', 'gpt-6.2-sol-high', '', null]) assert.throws(() => verify(withReview({ model })), /Review proof failed/);
+  for (const review of [{ effort: 'medium' }, { effort: 'xhigh' }, { effort: ['high'] }, { verdict: 'rejected' }, { verdict: ['approved'] }, { headSha: sha(4) }, { headSha: [sha(3)] }]) assert.throws(() => verify(withReview({ model: 'gpt-6.2-sol', ...review })), /Review proof failed/);
+});
