@@ -1,0 +1,40 @@
+name: PR quality
+
+on:
+  pull_request:
+    branches: [dev]
+
+concurrency:
+  group: staging-build-the-unreliable-engineer-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_NAME: ghcr.io/amineamanzou/the-unreliable-engineer
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://theunreliable.engineer
+      BASE_PATH: /
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - run: node --test tests/*.test.mjs
+      - run: node scripts/checks/public-repository.mjs
+      - run: python3 scripts/qa/check-supply-chain-pins.py
+      - run: npm ci
+      - run: npm run audit:dependencies
+      - run: npm run check
+      - run: npm run check:i18n
+      - run: npm run build
+      - run: npm run check:seo
+      - run: npm run check:browser-observability -- --mode=off
+      - run: npm run check:product-analytics -- --mode=off
+      - run: npm run review:static
