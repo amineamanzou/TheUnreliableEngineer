@@ -8,7 +8,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-USES = re.compile(r"\\buses:\\s*['\\\"]?([^'\\\"#\\s]+)")
+USES = re.compile(r"""^[ \t]*(?:-[ \t]+)?(?:uses|"uses"|'uses')[ \t]*:(?:[ \t]+(.*))?$""")
+VALUE = re.compile(r"""(?:"([^"\s]*)"|'([^'\s]*)'|([^\s"'#]\S*))?(?:(?:^|[ \t]+)#.*)?""")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 SKIP_DIRS = {".git", ".astro", "dist", "node_modules"}
@@ -16,20 +17,29 @@ errors = []
 
 for workflow in sorted((ROOT / ".github" / "workflows").glob("*.y*ml")):
     for line_number, line in enumerate(workflow.read_text(encoding="utf-8").splitlines(), 1):
-        match = USES.search(line)
+        match = USES.match(line)
         if not match:
             continue
-        reference = match.group(1)
+        location = f"{workflow.relative_to(ROOT)}:{line_number}"
+        raw = (match.group(1) or "").strip()
+        value = VALUE.fullmatch(raw)
+        if not value:
+            errors.append(f"{location}: malformed action ref {raw}")
+            continue
+        reference = value.group(1) or value.group(2) or value.group(3) or ""
+        if not reference:
+            errors.append(f"{location}: empty action ref")
+            continue
         if reference.startswith("./"):
             continue
         action, separator, version = reference.rpartition("@")
         if not separator:
-            errors.append(f"{workflow.relative_to(ROOT)}:{line_number}: missing action ref")
+            errors.append(f"{location}: missing action ref")
         elif action.startswith("docker://"):
             if not DIGEST.fullmatch(version):
-                errors.append(f"{workflow.relative_to(ROOT)}:{line_number}: mutable container action {reference}")
+                errors.append(f"{location}: mutable container action {reference}")
         elif not SHA.fullmatch(version):
-            errors.append(f"{workflow.relative_to(ROOT)}:{line_number}: mutable action {reference}")
+            errors.append(f"{location}: mutable action {reference}")
 
 for directory, subdirectories, files in os.walk(ROOT):
     subdirectories[:] = [
@@ -49,6 +59,6 @@ for directory, subdirectories, files in os.walk(ROOT):
                 errors.append(f"{dockerfile.relative_to(ROOT)}:{line_number}: mutable base image {image}")
 
 if errors:
-    raise SystemExit("Supply-chain pinning check failed:\\n" + "\\n".join(f"- {error}" for error in errors))
+    raise SystemExit("Supply-chain pinning check failed:\n" + "\n".join(f"- {error}" for error in errors))
 
 print("Supply-chain pinning checks passed")
