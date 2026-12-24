@@ -31,29 +31,31 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "parse5": "8.1.1",
-    "playwright-core": "^1.66.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^6.0.3"
   },
   "dependencies": {
     "@hyperdx/browser": "0.26.0",
-    "posthog-js": "1.458.9"
+    "posthog-js": "1.467.2"
   },
   "overrides": {
     "@hyperdx/otel-web-session-recorder": {
       "fflate": "0.7.5"
     },
     "@napi-rs/wasm-runtime": "1.2.3",
-    "@posthog/core": "1.55.0",
-    "@posthog/types": "1.412.2",
+    "@posthog/core": "1.74.0",
+    "@posthog/types": "1.430.2",
     "dompurify": "3.5.0",
     "zod": "4.6.6",
     "svgo": {
-      "css-what": "8.1.0"
+      "css-what": "8.1.0",
+      "css-select": "7.0.0"
     },
     "css-select": {
-      "css-what": "8.1.0"
+      "css-what": "8.1.0",
+      "domutils": "4.1.2"
     }
   }
 }
