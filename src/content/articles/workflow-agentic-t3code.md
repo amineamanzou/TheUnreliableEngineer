@@ -56,6 +56,11 @@ Chez moi presque tout finit en PR, donc le rangement devrait se faire sans que j
 
 On m’a conseillé d’essayer sur un seul projet pendant une semaine. Le conseil est raisonnable, mais avec un projet dans T3 Code et neuf ailleurs, j’ajoute surtout un endroit de plus à surveiller, et c’est justement de ça que je veux sortir. Je bascule donc tous mes usages d’un coup, et je laisse mes anciens threads derrière moi, comme les cartons qu’on n’a pas ouverts depuis le dernier déménagement. Si un sujet compte, il a une PR ou une issue. Pour le reste, je crois que je n’y serais jamais retourné.
 
+<figure class="explanatory-diagram">
+  <img src="/blog/workflow-agentic-t3code/scene.webp" alt="Des bulles à trois points dépassent de cartons fermés et poussiéreux sous une toile d’araignée. Dans la case voisine, un tiroir se referme sur une bulle." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>J’ai encore des cartons qui attendent une réponse.</figcaption>
+</figure>
+
 J’ai aussi pris la version nightly, installée avec Nix depuis GitHub. Le projet publie plusieurs versions par jour, donc je fige la mienne et je la mets à jour quand je le décide, sinon je vais passer mes matinées à lire des changelogs.
 
 ## Ce qu’il me reste à décider

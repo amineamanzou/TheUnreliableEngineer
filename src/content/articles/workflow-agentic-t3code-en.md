@@ -56,6 +56,11 @@ Nearly everything here ends in a PR, so the tidying up should happen without my 
 
 I was advised to try it on a single project for a week. The advice is sensible, but with one project in T3 Code and nine elsewhere, I am mostly adding one more place to watch, and that is precisely what I want to get out of. So I am moving everything over in one go, and leaving my old threads behind, like the boxes nobody has opened since the last house move. If a topic matters, it has a PR or an issue. As for the rest, I do not think I would ever have gone back to it.
 
+<figure class="explanatory-diagram">
+  <img src="/blog/workflow-agentic-t3code/scene.webp" alt="Speech bubbles with three dots poke out of sealed, dusty moving boxes beneath a cobweb. In the next panel, a drawer slides shut on a bubble." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>I still have boxes waiting for a reply.</figcaption>
+</figure>
+
 I also took the nightly version, installed with Nix from GitHub. The project publishes several versions a day, so I pin mine and update it when I decide to, otherwise I am going to spend my mornings reading changelogs.
 
 ## What I still have to decide
