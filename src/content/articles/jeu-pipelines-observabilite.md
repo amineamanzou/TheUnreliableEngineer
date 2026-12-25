@@ -36,7 +36,7 @@ On a donc gardé le décor et retiré des couches de gestion, et quand un mot te
 La première version jouable est arrivée le 2 octobre, et dès le lendemain il fallait corriger un joli bug. En repassant les mêmes données dans un filtre, encore et encore, on les rétrécissait indéfiniment, comme un pull en laine à 60 degrés. Dans la vraie vie, un filtre qui a déjà jeté le bruit n’a plus rien à jeter au second passage. Dans mon jeu, c’était l’économie parfaite, et j’imagine assez bien quelques directions financières signer tout de suite.
 
 <figure class="explanatory-diagram">
-  <img src="/blog/jeu-pipelines-observabilite/scene.webp" alt="Dans une borne d’arcade, un entonnoir sur une conduite en boucle aspire la manche d’un pull rouge. Quatre tailles du même pull se succèdent, jusqu’au minuscule pull à pince à linge." width="720" height="405" loading="lazy" decoding="async" />
+  <img src="/blog/jeu-pipelines-observabilite/scene.webp" alt="Dans une borne d’arcade, un entonnoir sur une conduite en boucle aspire la manche d’un pull rouge. Quatre tailles du même pull se succèdent, jusqu’à un pull minuscule tenu par une pince à linge." width="720" height="405" loading="lazy" decoding="async" />
   <figcaption>Le prochain passage, c’est pour habiller une puce.</figcaption>
 </figure>
 

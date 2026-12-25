@@ -36,7 +36,7 @@ So we kept the setting and removed layers of management, and when a technical wo
 The first playable version arrived on 2 October, and by the next day there was a lovely bug to fix. By running the same data through a filter, over and over, you could shrink it forever, like a wool jumper on a hot wash. In real life, a filter that has already thrown the noise away has nothing left to throw on the second pass. In my game, it was the perfect economy, and I can quite easily picture a few finance departments signing on the spot.
 
 <figure class="explanatory-diagram">
-  <img src="/blog/jeu-pipelines-observabilite/scene.webp" alt="Inside an arcade cabinet, a funnel on a looped pipe sucks in the sleeve of a red sweater. Four sizes of the same sweater progress down to a tiny one with a clothespin." width="720" height="405" loading="lazy" decoding="async" />
+  <img src="/blog/jeu-pipelines-observabilite/scene.webp" alt="Inside an arcade cabinet, a funnel on a looped pipe sucks in the sleeve of a red jumper. Four sizes of the same jumper progress down to a tiny one with a clothes peg." width="720" height="405" loading="lazy" decoding="async" />
   <figcaption>One more pass and it’ll fit a flea.</figcaption>
 </figure>
 
