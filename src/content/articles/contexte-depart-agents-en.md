@@ -15,6 +15,11 @@ heroImageAlt: "The engineer in a red plaid shirt holds his head beside a termina
 
 I open a session, I ask for a tiny little fix, and before it has even read my sentence, the agent has already received the list of 48 skills. On my personal Claude, that first request weighs around 75,000 tokens. It is like asking someone to change a light bulb and making them read the manuals of every appliance in the house first, toaster included.
 
+<figure class="explanatory-diagram">
+  <img src="/blog/contexte-depart-agents/scene.webp" alt="A little robot pinned under a pile of illustrated manuals reaches toward a bulb with a broken filament. A red toaster sits on top of the stack." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>Hang on, there’s still the dryer manual.</figcaption>
+</figure>
+
 So today we are talking about starting context, meaning everything an agent packs in its suitcases before its first action. I will show you where it comes from, what I found when I measured it in my software factory, how I sorted it out, and the alert I set up so that it does not quietly put the weight back on.
 
 ## One skill weighs nothing, forty do

@@ -15,6 +15,11 @@ heroImageAlt: "L’ingénieur en chemise à carreaux rouges se tient la tête à
 
 J’ouvre une session, je demande une petite correction de rien du tout, et avant même d’avoir lu ma phrase, l’agent a déjà reçu la liste de 48 skills. Sur mon Claude personnel, cette première requête pèse environ 75 000 tokens. C’est comme demander à quelqu’un de changer une ampoule et lui faire lire d’abord les notices de tous les appareils de la maison, grille-pain compris.
 
+<figure class="explanatory-diagram">
+  <img src="/blog/contexte-depart-agents/scene.webp" alt="Un petit robot coincé sous une pile de notices illustrées tend une pince vers une ampoule au filament cassé. Un grille-pain rouge trône au sommet." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>Attends, il reste la notice du sèche-linge.</figcaption>
+</figure>
+
 Aujourd’hui on parle donc du contexte de départ, c’est-à-dire tout ce qu’un agent embarque dans ses valises avant sa première action. Je te montre d’où ça vient, ce que j’ai trouvé en le mesurant dans ma software factory, comment j’ai fait le tri, et l’alerte que j’ai posée pour éviter qu’il reprenne du poids dans mon dos.
 
 ## Un skill ne pèse rien, quarante si
