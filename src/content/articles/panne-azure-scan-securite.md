@@ -24,6 +24,11 @@ Sur chaque serveur de stockage tourne un petit service de gestion, le Host Agent
 Là, la plateforme a fait exactement ce qu’on lui a appris. Quand cet agent s’arrête sans prévenir, elle considère le serveur comme douteux et elle le sort du service, le temps de vérifier qu’il va bien. Pour une machine toute seule dans son coin, c’est une très bonne règle, on serait tous contents de l’avoir. Mais ce soir-là, elle s’est appliquée à beaucoup de machines en quelques heures, toutes sorties par précaution, un peu comme une infirmière scolaire qui renvoie chaque élève fiévreux à la maison, sans remarquer que la file fait le tour du bâtiment. Le scan, lui, s’est arrêté vers 18 h 25 UTC, en laissant derrière lui des agents instables.
 
 <figure class="explanatory-diagram">
+  <img src="/blog/panne-azure-scan-securite/scene.webp" alt="Des serveurs avec des thermomètres à la bouche font la queue autour d’une école. Sous une croix verte, un bras robotisé désigne la sortie au premier serveur." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>À ce rythme, même la sonnerie va rentrer chez elle.</figcaption>
+</figure>
+
+<figure class="explanatory-diagram">
   <a href="/blog/panne-azure-scan-securite/outage-chain-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/panne-azure-scan-securite/outage-chain-fr.svg" alt="Schéma de la chaîne : un scan de sécurité autorisé déclenche un défaut ancien, l’agent de gestion s’arrête, la plateforme retire les serveurs par précaution, le stockage ne répond plus" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Quatre maillons, et chacun se défend quand on le regarde seul.</figcaption>
 </figure>
@@ -46,7 +51,7 @@ Mais en envoyant la même lecture à toute une flotte en même temps, tu changes
 
 L’autre chose que je retiens, c’est la protection elle-même. Mettre un serveur suspect de côté, c’est sain. Mais si tu les mets tous de côté sans te demander pourquoi ils sont si nombreux, c’est la protection qui finit par faire la panne.
 
-On a la même chose à notre échelle. Typiquement, un healthcheck un peu trop strict qui retire toutes les instances derrière le load balancer, ou un redémarrage automatique qui tourne en boucle sur l’ensemble des pods. Le rapport ne le formule pas comme ça, mais à mon avis, à partir d’un certain nombre, l’automatisme devrait lever le pied et appeler quelqu’un, parce qu’un humain, lui, va trouver bizarre que tout le parc tombe malade le même soir. De son côté, Microsoft annonce des changements de configuration pour la résilience, estimés à janvier 2027, et le correctif définitif de l’agent pour avril 2027.
+On a la même chose à notre échelle. Typiquement, un healthcheck un peu trop strict qui retire toutes les instances derrière le load balancer, ou un redémarrage automatique qui tourne en boucle sur l’ensemble des pods. À mon avis, à partir d’un certain nombre, l’automatisme devrait lever le pied et appeler quelqu’un, parce qu’un humain, lui, va trouver bizarre que tout le parc tombe malade le même soir. De son côté, Microsoft annonce des changements de configuration pour la résilience, estimés à janvier 2027, et le correctif définitif de l’agent pour avril 2027.
 
 ## La liste que je ferais ce soir
 

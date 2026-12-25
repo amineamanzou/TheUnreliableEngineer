@@ -24,6 +24,11 @@ On every storage server runs a small management service, the Host Agent. It had 
 At that point, the platform did exactly what it had been taught. When this agent stops without warning, the platform treats the server as suspect and takes it out of service, long enough to check that it is fine. For a single machine in its corner, that is a very good rule, and we would all be glad to have it. But that evening it applied to a lot of machines within a few hours, all taken out as a precaution, a bit like a school nurse sending every feverish pupil home, without noticing that the queue goes all the way round the building. The scan itself stopped at around 18:25 UTC, leaving unstable agents behind it.
 
 <figure class="explanatory-diagram">
+  <img src="/blog/panne-azure-scan-securite/scene.webp" alt="Servers with thermometers in their mouths queue around a school. Beneath a green cross, a robotic arm points the first server toward the exit." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>At this rate, even the school bell is going home.</figcaption>
+</figure>
+
+<figure class="explanatory-diagram">
   <a href="/blog/panne-azure-scan-securite/outage-chain-en.svg" aria-label="Open the diagram full size"><img src="/blog/panne-azure-scan-securite/outage-chain-en.svg" alt="Diagram of the chain: an authorised security scan triggers an old defect, the management agent stops, the platform takes the servers out as a precaution, storage stops responding" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Four links, and each one is defensible when you look at it alone.</figcaption>
 </figure>
@@ -46,7 +51,7 @@ But when you send the same read to a whole fleet at the same time, you change th
 
 The other thing I take away is the protection itself. Setting a suspicious server aside is healthy. But if you set them all aside without wondering why there are so many, the protection ends up causing the outage.
 
-We have the same thing at our scale. Typically, a slightly too strict health check that takes every instance out from behind the load balancer, or an automatic restart looping across all the pods. The report does not put it that way, but in my opinion, past a certain number, the automation should ease off and call someone, because a human will find it odd that the whole fleet falls ill on the same evening. For its part, Microsoft has announced configuration changes for resilience, estimated for January 2027, and the definitive fix for the agent for April 2027.
+We have the same thing at our scale. Typically, a slightly too strict health check that takes every instance out from behind the load balancer, or an automatic restart looping across all the pods. In my opinion, past a certain number, the automation should ease off and call someone, because a human will find it odd that the whole fleet falls ill on the same evening. For its part, Microsoft has announced configuration changes for resilience, estimated for January 2027, and the definitive fix for the agent for April 2027.
 
 ## The list I would make tonight
 
