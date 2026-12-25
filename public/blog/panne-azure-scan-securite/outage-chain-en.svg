@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">The outage chain</title>
+  <desc id="desc">An authorised scan triggers an old defect, the agent stops, the platform removes the servers.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <text x="80" y="112" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="46" font-weight="800" text-anchor="start">Four links to the outage</text>
+  <text x="80" y="160" fill="#cfc8ba" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start">Azure Storage, 13 December 2026.</text>
+  <rect x="70" y="260" width="315" height="300" rx="22" fill="#f4efe5"/>
+  <text x="227" y="350" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle">Authorised scan</text>
+  <text x="227" y="430" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">outside progressive</text>
+  <text x="227" y="468" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">rollout rules</text>
+  <path d="M392 410H410" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M406 390L440 410L406 430Z" fill="#ffd447"/>
+  <rect x="445" y="260" width="315" height="300" rx="22" fill="#f4efe5"/>
+  <text x="602" y="350" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle">Old defect</text>
+  <text x="602" y="430" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">there since the</text>
+  <text x="602" y="468" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">first version</text>
+  <path d="M767 410H785" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M781 390L815 410L781 430Z" fill="#ffd447"/>
+  <rect x="820" y="260" width="315" height="300" rx="22" fill="#f4efe5"/>
+  <text x="977" y="350" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle">Agent stops</text>
+  <text x="977" y="430" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">on a subset</text>
+  <text x="977" y="468" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">of servers</text>
+  <path d="M1142 410H1160" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1156 390L1190 410L1156 430Z" fill="#ffd447"/>
+  <rect x="1195" y="260" width="315" height="300" rx="22" fill="#e22b2b"/>
+  <text x="1352" y="350" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle">Servers removed</text>
+  <text x="1352" y="430" fill="#fff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">as a precaution,</text>
+  <text x="1352" y="468" fill="#fff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">within hours</text>
+  <rect x="70" y="610" width="1440" height="110" rx="20" fill="#ffd447"/>
+  <text x="790.0" y="676.88" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="33" font-weight="800" text-anchor="middle">Understanding: about 2 h.  Repairing the fleet: all night.</text>
+  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Scan stopped around 18:25, storage back at 11:55 the next day (UTC).</text>
+</svg>
