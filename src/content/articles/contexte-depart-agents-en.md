@@ -5,7 +5,7 @@ articleSlug: "contexte-depart-agents-en"
 translationKey: "contexte-depart-agents"
 publishedAt: "2027-01-28"
 label: "Experiments / AI"
-readTime: "4 min"
+readTime: "5 min"
 excerpt: "Forty skills announced at launch, rules loaded twice and personal connectors in a coding session: what I found when I measured what my agents carry before their first action."
 seoTitle: "AI agent context: measuring what agents load at startup"
 seoDescription: "40 announced skills, duplicated instructions, 75,000 tokens before any work: how I measure and trim the starting context of my agents."
@@ -13,57 +13,49 @@ heroImage: "/blog/contexte-depart-agents/cover.webp"
 heroImageAlt: "The engineer in a red plaid shirt holds his head beside a terminal crushed by a stack of cards, a gauge in the red and the number 40 crossed out and replaced by 10"
 ---
 
-I open a session and ask for a small fix. Before it has read my sentence, the agent has already received a list of 48 skills. A manual for this, a manual for that. On my personal Claude, that first request weighs about 75,000 tokens.
+I open a session, I ask for a tiny little fix, and before it has even read my sentence, the agent has already received the list of 48 skills. On my personal Claude, that first request weighs around 75,000 tokens. It is like asking someone to change a light bulb and making them read the manuals of every appliance in the house first, toaster included.
 
-I know because I now measure it.
+So today we are talking about starting context, meaning everything an agent packs in its suitcases before its first action. I will show you where it comes from, what I found when I measured it in my software factory, how I sorted it out, and the alert I set up so that it does not quietly put the weight back on.
 
-## A skill costs nothing, until the fortieth
+## One skill weighs nothing, forty do
 
-A skill is a folder of instructions the agent can open when it needs them. At the start, it only sees a name and a description. It is light, so you keep adding more. One for accounting, one for social media, fifteen for OpenTelemetry.
+A skill is a folder of instructions the agent can open when it needs them. At first it only sees a name and a description, so it is light, and since it is light you add more without giving it much thought. You take one for accounting, one for social media, and then one morning you wake up with fifteen skills for OpenTelemetry.
 
-And since I installed them at machine level, they showed up everywhere. My agent fixing CSS also knew the French chart of accounts.
+And since I installed them at machine level, everybody got the benefit. My agent that fixes CSS therefore also knew the chart of accounts, and to my knowledge that has never helped anyone centre a div.
 
-## What I found in my factory
+## What I found in the suitcases
 
-I have already written about [my software factory](/en/blog/software-factory-travail-retire-en/), the one that moves my projects forward PR by PR. In December, I looked at what its agents actually received at launch.
+I have already written about [my software factory](/en/blog/software-factory-travail-retire-en/), the one that moves my projects forward one PR at a time. In December, I wanted to see what its agents really received at launch, and it was quite a sight.
 
-On the Claude side, every agent received the same twenty skills, fifteen of them for OpenTelemetry, whatever the project. On top of that came the skills bundled with the tool and those from my account. The project’s instructions were loaded twice. And the agent read the coordinator’s rules, which are none of its business.
+On the Claude side, every agent received the same twenty skills, including my famous fifteen for OpenTelemetry, whatever the project. On top of those came the built-in skills and the ones from my account. The project instructions were loaded twice, presumably to make sure it had understood, and it was even reading the coordinator’s rules, which are none of its business.
 
-On the Codex side, it was even better: up to 41 skills, with the connectors from my personal ChatGPT account. And none of the factory’s own skills. It had what it needed to edit my Google documents, and nothing about how a PR gets delivered in my setup.
+On the Codex side, it was even better. It had up to 41 skills, with the connectors of my personal ChatGPT account, and none of the factory’s skills. In short, it had what it needed to go and edit my Google documents, but nothing to explain how we ship a PR around here.
 
-Nobody had decided this. It happened by accumulation, one install after another.
+And the worst part is that nobody decided this. It happened little by little, one installation after another, like a garage you fill up while telling yourself you will sort it out in the spring.
 
 <figure class="explanatory-diagram">
   <a href="/blog/contexte-depart-agents/starting-context-en.svg" aria-label="Open the diagram full size"><img src="/blog/contexte-depart-agents/starting-context-en.svg" alt="Before and after diagram: before, a factory agent receives around forty skills and personal connectors; after, it receives the profile for its role and its project" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>The same agent, before and after sorting.</figcaption>
 </figure>
 
-## Sorting it out
+## The big clean-up
 
-An agent now receives a profile. Its role first, then its project. The one that reviews a PR does not get the tools of the one that writes it. Personal skills stay in my personal sessions, and those that serve a single project live in that project.
+Now an agent receives a profile, which depends first on its role and then on its project. The idea is to give it what it needs to do its job and stop there, so the one that reviews a PR does not carry the same toolkit as the one that writes it. My personal skills stay in my personal sessions, and those that serve a single project live in that project.
 
-In the latest sessions I measured, a Claude agent from the factory starts with 5 to 11 skills. A Codex agent went from 40 to 10 on the infrastructure project, and its first request from about 26,000 to 20,000 tokens. That last figure comes from a single session after the change, so I treat it as an indication.
-
-And I cannot credit the clean-up for that drop: another Codex model showed the same one in early December, with its 40 skills. The first request also contains the tool’s own instructions, and I have no control over those.
+In the latest sessions measured, a Claude agent in the factory starts with 5 to 11 skills, and a Codex agent went from 40 to 10 on the infrastructure project. Its first request went from around 26,000 to 20,000 tokens, on a single measured session. But another Codex model saw the same drop while keeping its 40 skills, so I am not going to award myself the medal. That request also contains the instructions of the tool itself, and nobody asked for my opinion on those.
 
 ## An alert when it swells again
 
-Cleaning up once, I can do. The trouble comes three weeks later, when I have tried four new things I saw on YouTube.
+Cleaning up once, I can do. What worries me is three weeks from now, when I will have tried four new things seen on YouTube and forgotten to put them away.
 
-So I added a measurement. A script reads the logs that Claude, Codex and Pi write on my machine, and takes two figures per session: the number of announced skills and the size of the first request. It only sends numbers and names to my [local Langfuse](/en/blog/observabilite-agents-langfuse-local-en/), never the text.
+So I added a measurement. A script reads the logs that Claude, Codex and Pi write on my machine, picks up the number of skills announced and the size of the first request for each session, then sends it all to my [local Langfuse](/en/blog/observabilite-agents-langfuse-local-en/). It only sends numbers and names, and the text of my conversations stays where it is.
 
-It reports drift after three sessions in a row clearly above the usual level: 25% more, with a gap of at least three skills or 4,000 tokens. One big session on its own does not count. Nothing is blocked; it is a signal.
+One big session now and then is just life. So it waits to see three in a row clearly above the usual level before reporting a drift, and clearly means 25% more, with a gap of at least three skills or 4,000 tokens. It warns me, and I am the one who decides what to do about it.
 
-Going back over five weeks of history, it brought up two drifts. A review agent that went from 4 to 40 skills in early December. And my own Claude, from 36 to 48 on Christmas Eve. I had installed a pack of twelve skills on the very day I was writing the tool to watch for that.
+Going back over five weeks of history, it brought up two drifts. A review agent had gone from 4 to 40 skills in early December. And my own Claude had gone from 36 to 48 on Christmas Eve, because I had installed a pack of twelve skills on the very day I was writing the tool to watch for that. You could say the tool found a customer right here.
 
-## What I do not know yet
+## So, do they work any better?
 
-I have not proved that my agents work better since. There is less noise at the start, and that is measured. Are the PRs better? I do not have enough hindsight, and the models changed at the same time.
+My agents travel lighter, and I would really like to know whether their PRs are better. For that I will need more time, since the models changed at the same time as my clean-up, and if there is any improvement, I will not know whom to thank just yet. I am also careful not to remove too much, because an agent that is missing a useful rule will repeat, with great enthusiasm, a mistake we had already fixed.
 
-There is also a risk the other way. Trim too much, and an agent loses a useful rule and repeats a mistake we had already fixed.
-
-## Try it on your machine
-
-Open a fresh session in your tool and ask for the list of available skills and connectors. Then look at the ones you used this month.
-
-For every skill that stays, I ask the same question: does it serve all my projects? If the answer is no, it moves down into the project concerned. That is how my accounting skills left the sessions where I write Rust.
+You can run the test at home. Open a fresh session, ask your tool for the list of available skills and connectors, and look at which ones you have really used this month. For those that remain, ask yourself whether they serve all your projects. When the answer is no, they move down into the project concerned. That is how my accounting skills left the sessions where I write Rust, and I think everyone is happier for it.
