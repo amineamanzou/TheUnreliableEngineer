@@ -46,6 +46,11 @@ Separate bedrooms, then, and no door between the two. An agent that sorts invoic
 
 For Hermes, I had one simple instruction: it does not send a message without my approval. The rule was written in the configuration, the configuration was valid, everything looked in order. And on review, we realised that this rule targeted a tool Hermes no longer provides. In short, I had posted a guard in front of a bricked-up door, while the entrance next to it stood wide open. It could have sent a message without asking me anything, and without showing the slightest error.
 
+<figure class="explanatory-diagram">
+  <img src="/blog/machine-pour-mes-agents/scene.webp" alt="A green robot stands guard with folded arms in front of a bricked-up door. A paper plane flies out of the open doorway beside it." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>The guard said everything was quiet on his side.</figcaption>
+</figure>
+
 We fixed it, then checked by asking Hermes’ own checker what it would let through. If you write this kind of rule, test it with an action it should block, because a rule watching over a tool that is gone will never come and tell you it is bored.
 
 ## Finding the right dose

@@ -46,6 +46,11 @@ Chacun sa chambre, donc, et pas de porte entre les deux. Un agent qui trie des f
 
 Pour Hermes, j’avais une consigne simple : il n’envoie pas de message sans mon accord. La règle était écrite dans la configuration, la configuration était valide, tout avait l’air en ordre. Et en relisant, on s’est rendu compte que cette règle visait un outil que Hermes ne fournit plus. En gros, j’avais posté un vigile devant une porte murée, pendant que l’entrée d’à côté restait grande ouverte. Il aurait pu envoyer un message sans rien me demander, et sans afficher la moindre erreur.
 
+<figure class="explanatory-diagram">
+  <img src="/blog/machine-pour-mes-agents/scene.webp" alt="Un robot vert monte la garde, bras croisés, devant une porte murée. Un avion en papier s’échappe par la porte ouverte juste à côté." width="720" height="405" loading="lazy" decoding="async" />
+  <figcaption>Le vigile m’a dit que son côté était calme.</figcaption>
+</figure>
+
 On a corrigé, puis on a vérifié en demandant au contrôleur de Hermes ce qu’il laisserait passer. Si tu écris ce genre de règle, teste-la avec une action qu’elle doit bloquer, car une règle qui surveille un outil disparu ne viendra jamais te dire qu’elle s’ennuie.
 
 ## Trouver le bon dosage
