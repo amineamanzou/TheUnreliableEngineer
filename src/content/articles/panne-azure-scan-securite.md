@@ -28,16 +28,16 @@ Là, la plateforme a fait exactement ce qu’on lui a appris. Quand cet agent s�
   <figcaption>À ce rythme, même la sonnerie va rentrer chez elle.</figcaption>
 </figure>
 
-<figure class="explanatory-diagram">
-  <a href="/blog/panne-azure-scan-securite/outage-chain-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/panne-azure-scan-securite/outage-chain-fr.svg" alt="Schéma de la chaîne : un scan de sécurité autorisé déclenche un défaut ancien, l’agent de gestion s’arrête, la plateforme retire les serveurs par précaution, le stockage ne répond plus" width="720" height="405" loading="lazy" decoding="async" /></a>
-  <figcaption>Quatre maillons, et chacun se défend quand on le regarde seul.</figcaption>
-</figure>
-
 ## La soirée de l’astreinte
 
 L’impact commence à 17 h 20 UTC. La première alerte tombe cinq minutes plus tard, et à 17 h 31 le téléphone de l’astreinte sonne. À 19 h 15, l’équipe tient le mécanisme probable, et à 20 h 11 elle a validé la procédure de reprise sur quelques serveurs. On se dit que le plus dur est fait et qu’on va pouvoir dîner.
 
 Bah non, car il faut maintenant passer cette procédure partout. À 23 h 46, un tiers des machines touchées est revenu. Il faut attendre 4 h 30 du matin pour en retrouver environ 99 %, et c’est seulement à 11 h 55 que Microsoft déclare tout le stockage disponible. Au final, comprendre le problème a pris environ deux heures, et réparer la flotte a mangé le reste de la nuit. J’ai une pensée pour ceux qui l’ont passée à regarder un pourcentage grimper.
+
+<figure class="explanatory-diagram">
+  <a href="/blog/panne-azure-scan-securite/outage-chain-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/panne-azure-scan-securite/outage-chain-fr.svg" alt="Schéma de la chaîne : un scan de sécurité autorisé déclenche un défaut ancien, l’agent de gestion s’arrête, la plateforme retire les serveurs par précaution, le stockage ne répond plus" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <figcaption>Quatre maillons, et chacun se défend quand on le regarde seul.</figcaption>
+</figure>
 
 Pendant ce temps, une vingtaine de services listés dans le rapport trinquent, dont les machines virtuelles, SQL Database, Cosmos DB et Key Vault. Microsoft compte 57 régions avec un impact, et jamais plus de 10 % des nœuds de stockage dans une même région. Dit comme ça, dix pour cent, ça a l’air d’une petite grippe. Après, si ton application avait besoin d’un des disques concernés, pour toi c’était 100 %.
 

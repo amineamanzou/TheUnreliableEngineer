@@ -28,16 +28,16 @@ At that point, the platform did exactly what it had been taught. When this agent
   <figcaption>At this rate, even the school bell is going home.</figcaption>
 </figure>
 
-<figure class="explanatory-diagram">
-  <a href="/blog/panne-azure-scan-securite/outage-chain-en.svg" aria-label="Open the diagram full size"><img src="/blog/panne-azure-scan-securite/outage-chain-en.svg" alt="Diagram of the chain: an authorised security scan triggers an old defect, the management agent stops, the platform takes the servers out as a precaution, storage stops responding" width="720" height="405" loading="lazy" decoding="async" /></a>
-  <figcaption>Four links, and each one is defensible when you look at it alone.</figcaption>
-</figure>
-
 ## The on-call evening
 
 The impact starts at 17:20 UTC. The first alert comes in five minutes later, and at 17:31 the on-call phone rings. By 19:15 the team has the probable mechanism, and at 20:11 it has validated the recovery procedure on a few servers. You tell yourself that the worst is over and that dinner is within reach.
 
 Well, no, because now that procedure has to be applied everywhere. At 23:46, a third of the affected machines are back. It takes until 4:30 in the morning to recover around 99% of them, and only at 11:55 does Microsoft declare all storage available. In the end, understanding the problem took about two hours, and repairing the fleet ate the rest of the night. I spare a thought for those who spent it watching a percentage climb.
+
+<figure class="explanatory-diagram">
+  <a href="/blog/panne-azure-scan-securite/outage-chain-en.svg" aria-label="Open the diagram full size"><img src="/blog/panne-azure-scan-securite/outage-chain-en.svg" alt="Diagram of the chain: an authorised security scan triggers an old defect, the management agent stops, the platform takes the servers out as a precaution, storage stops responding" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <figcaption>Four links, and each one is defensible when you look at it alone.</figcaption>
+</figure>
 
 Meanwhile, about twenty services listed in the report are taking the hit, including virtual machines, SQL Database, Cosmos DB and Key Vault. Microsoft counts 57 regions with an impact, and never more than 10% of the storage nodes in any one region. Put that way, ten percent sounds like a mild cold. Then again, if your application needed one of the disks concerned, for you it was 100%.
 
