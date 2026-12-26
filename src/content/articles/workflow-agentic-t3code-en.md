@@ -48,7 +48,7 @@ What convinced me is [the way it handles threads](https://github.com/pingdotgg/t
 Nearly everything here ends in a PR, so the tidying up should happen without my thinking about it. And that is all I ask of it.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/workflow-agentic-t3code/thread-states-en.svg" aria-label="Open the diagram full size"><img src="/blog/workflow-agentic-t3code/thread-states-en.svg" alt="Diagram: an active thread moves to Settled when its PR is merged, or to Snoozed when the topic is postponed, and returns to the active list if a message arrives or the agent has a question" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/workflow-agentic-t3code/thread-states-en.svg" title="Open the diagram full size"><img src="/blog/workflow-agentic-t3code/thread-states-en.svg" alt="Diagram: an active thread moves to Settled when its PR is merged, or to Snoozed when the topic is postponed, and returns to the active list if a message arrives, if the agent has a question, or on the chosen date" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Done or postponed: two states I used to track in my head.</figcaption>
 </figure>
 
@@ -67,6 +67,6 @@ I also took the nightly version, installed with Nix from GitHub. The project pub
 
 My factory’s agents do not show up in T3 Code by themselves. So I have to choose which ones deserve a thread, and I would lean towards those waiting for a decision from me. I also need to enable worktree clean-up and give it a rule, otherwise the 64 from earlier will still be there next Christmas, with a few younger siblings.
 
-For admin, accounting and everyday tasks, I am preparing another agent, [Hermes](https://github.com/NousResearch/hermes-agent), which will have a machine of its own.
+For admin, accounting and everyday tasks, I am preparing another agent, [Hermes](https://github.com/NousResearch/hermes-agent), which will live on a separate machine, under its own account.
 
 As I write this, on 25 December, T3 Code is installed, it sees both of my subscriptions, and moving my projects over is the next step. In a few weeks, I will repeat the Christmas Eve count, in T3 Code this time: how many threads open, how many put away, and how many worktrees for PRs that are already merged.

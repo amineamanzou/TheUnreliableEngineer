@@ -25,7 +25,7 @@ Le plus simple, ce serait de garder macOS. Mais cette machine est un Mac Intel, 
 
 ## La sauvegarde qui disait que tout allait bien
 
-Avant d’installer Linux, il faut effacer presque tout le disque, en gardant juste une petite partition macOS pour le dépannage. Et avant d’effacer, il faut sauvegarder. J’ai donc demandé à un agent d’écrire le script, puis à un autre de le relire, et j’ai bien fait.
+Avant d’installer Linux, je vais effacer presque tout le disque, en gardant juste une petite partition macOS pour le dépannage. Et avant d’effacer, il faut sauvegarder. J’ai donc demandé à un agent d’écrire le script, puis à un autre de le relire, et j’ai bien fait.
 
 Le relecteur a trouvé que la première version pouvait afficher « sauvegarde vérifiée » alors qu’un fichier était illisible ou qu’une clé manquait. Elle pouvait aussi laisser des secrets en clair sur le disque réseau, histoire de compléter le tableau. On corrige, on relit, et là, nouveau cas : la sauvegarde pouvait encore être validée à tort dans le dossier où vivent Notes, Mail et Messages, car ces fichiers changent pendant qu’on les copie.
 
@@ -38,7 +38,7 @@ Sur cette machine, je veux d’abord des agents de développement, que je pilote
 Chacun sa chambre, donc, et pas de porte entre les deux. Un agent qui trie des factures n’a rien à faire dans mes dépôts, et celui qui écrit du code peut très bien vivre sans connaître le montant de mon abonnement téléphonique.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/machine-pour-mes-agents/two-roles-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/machine-pour-mes-agents/two-roles-fr.svg" alt="Schéma d’une machine avec deux espaces séparés : les agents de développement pilotés avec T3 Code, et un agent administratif avec son propre compte, avec des accords humains encore à régler" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/machine-pour-mes-agents/two-roles-fr.svg" title="Ouvrir le schéma en grand"><img src="/blog/machine-pour-mes-agents/two-roles-fr.svg" alt="Schéma d’une machine avec deux espaces séparés : les agents de développement pilotés avec T3 Code, et un agent administratif avec son propre compte, avec des accords humains encore à régler" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Une seule machine, et un compte séparé pour chaque métier.</figcaption>
 </figure>
 

@@ -35,7 +35,7 @@ The impact starts at 17:20 UTC. The first alert comes in five minutes later, and
 Well, no, because now that procedure has to be applied everywhere. At 23:46, a third of the affected machines are back. It takes until 4:30 in the morning to recover around 99% of them, and only at 11:55 does Microsoft declare all storage available. In the end, understanding the problem took about two hours, and repairing the fleet ate the rest of the night. I spare a thought for those who spent it watching a percentage climb.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/panne-azure-scan-securite/outage-chain-en.svg" aria-label="Open the diagram full size"><img src="/blog/panne-azure-scan-securite/outage-chain-en.svg" alt="Diagram of the chain: an authorised security scan triggers an old defect, the management agent stops, the platform takes the servers out as a precaution, storage stops responding" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/panne-azure-scan-securite/outage-chain-en.svg" title="Open the diagram full size"><img src="/blog/panne-azure-scan-securite/outage-chain-en.svg" alt="Diagram of the chain: an authorised security scan triggers an old defect, the management agent stops, the platform takes the servers out as a precaution, storage stops responding" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Four links, and each one is defensible when you look at it alone.</figcaption>
 </figure>
 

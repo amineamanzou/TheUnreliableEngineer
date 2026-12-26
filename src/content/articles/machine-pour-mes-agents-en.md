@@ -25,7 +25,7 @@ Because of the T2 chip, running Linux on these models relies on [a community eff
 
 ## The backup that said all was well
 
-Before installing Linux, you have to wipe almost the whole disk, keeping just a small macOS partition for recovery. And before wiping, you have to back up. So I asked one agent to write the script, then another to review it, and I am glad I did.
+Before installing Linux, I am going to wipe almost the whole disk, keeping just a small macOS partition for recovery. And before wiping, you have to back up. So I asked one agent to write the script, then another to review it, and I am glad I did.
 
 The reviewer found that the first version could print "backup verified" when a file was unreadable or a key was missing. It could also leave secrets in clear text on the network drive, to complete the picture. We fixed it, reviewed it again, and found another case: the backup could still be wrongly validated in the folder where Notes, Mail and Messages live, because those files change while you are copying them.
 
@@ -38,7 +38,7 @@ On this machine, I first want development agents, which I will drive from my Mac
 Separate bedrooms, then, and no door between the two. An agent that sorts invoices has no business in my repositories, and the one that writes code can live perfectly well without knowing how much I pay for my phone plan.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/machine-pour-mes-agents/two-roles-en.svg" aria-label="Open the diagram full size"><img src="/blog/machine-pour-mes-agents/two-roles-en.svg" alt="Diagram of one machine with two separate spaces: development agents driven with T3 Code, and an admin agent with its own account, with human approvals still to be settled" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/machine-pour-mes-agents/two-roles-en.svg" title="Open the diagram full size"><img src="/blog/machine-pour-mes-agents/two-roles-en.svg" alt="Diagram of one machine with two separate spaces: development agents driven with T3 Code, and an admin agent with its own account, with human approvals still to be settled" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>A single machine, and a separate account for each job.</figcaption>
 </figure>
 
