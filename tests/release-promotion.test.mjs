@@ -112,7 +112,7 @@ test('publisher has no rebuild or fabricated main SLSA and tags the qualified di
   assert.doesNotMatch(workflow,/docker\/build-push-action|npm run build|id: attest_provenance/);
   assert.match(workflow,/predicate-type: https:\/\/theunreliable.engineer\/attestations\/factory-promotion\/v1/);
   assert.match(workflow,/predicate-path: promotion-predicate.json/);
-  assert.match(workflow,/factory-promotion-request/);assert.match(workflow,/qualification_ref:/);assert.match(workflow,/15 4 \* \* 1/);
+  assert.match(workflow,/factory-promotion-request/);assert.match(workflow,/qualification_ref:/);assert.match(workflow,/15 4 \* \* 4/);
   assert.match(workflow,/imagetools create --prefer-index=false --tag "\$\{IMAGE_NAME\}:main" "\$IMAGE_REF"/);
   assert.ok(workflow.indexOf('release-qualification.mjs recheck')<workflow.indexOf('imagetools create'));
 });
@@ -175,7 +175,7 @@ for (const field of ['taskId','candidateId']) {
 test('TUE preserves weekly request timing, production defaults and explicit manual rollback',()=>{
   const workflow=JSON.parse(execFileSync('ruby',['-ryaml','-rjson','-e','puts JSON.generate(YAML.load_file(ARGV[0]))','.github/workflows/deploy-production.yml'],{encoding:'utf8'}));
   const triggers=workflow.on ?? workflow.true;
-  assert.equal(triggers.schedule[0].cron,'15 4 * * 1');
+  assert.equal(triggers.schedule[0].cron,'15 4 * * 4');
   assert.equal(triggers.workflow_dispatch.inputs.browser_observability.default,false);
   assert.equal(triggers.workflow_dispatch.inputs.product_analytics.default,false);
   const config=candidate.productionConfiguration({});

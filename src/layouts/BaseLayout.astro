@@ -70,7 +70,7 @@ const ogAlternateLocales = alternates
   .filter((alternateLocale) => alternateLocale !== pageLocale)
   .map(localeToOgLocale);
 const baseUrl = import.meta.env.BASE_URL;
-const isPreviewBuild = baseUrl !== "/" || Astro.site?.hostname.endsWith("github.io");
+const isPreviewBuild = baseUrl !== "/";
 const robotsContent = noindex || isPreviewBuild ? "noindex,follow" : undefined;
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replaceAll("<", "\\u003c") : undefined;
 const redirectPathFr = assetPath(localeRedirectPaths?.fr ?? localizedPath("fr", localeRedirectPath));

@@ -68,7 +68,7 @@ The trap is that these leaks sometimes come down to very simple things, which si
 
 If I were the CEO of a company that wants to raise awareness of the impact and dangers of a leak, I would make my data public myself, voluntarily, as a truly shocking gesture, and I would promote it. We are unaware of how much data we lose, and of the risks that come with it. Doing it voluntarily forces you to list what is exposed and what is not.
 
-French companies are a very long way from being ready for the violence of the cyberattacks that are coming. And compliance rules will only keep climbing. In July, the European Commission [referred France to the Court of Justice](https://digital-strategy.ec.europa.eu/en/news/commission-refers-ireland-spain-france-and-netherlands-court-justice-failing-transpose-rules), among four countries, for not having transposed the NIS2 directive. The deadline was October 2024.
+French companies are a very long way from being ready for the violence of the cyberattacks that are coming. And compliance rules will only keep climbing. In July, the European Commission [referred France to the Court of Justice](https://digital-strategy.ec.europa.eu/en/news/commission-refers-ireland-spain-france-and-netherlands-court-justice-failing-transpose-rules), among four countries, for not having transposed the NIS2 directive. The deadline was October 2024. The law was finally [published in the Journal officiel](https://www.senat.fr/dossier-legislatif/pjl24-033.html) on 24 December 2026, more than two years late. The decrees are still needed to know exactly what to put in place.
 
 At some point, it is the workforce that may not keep up. In some organisations, we are starting from far behind. I think this will accelerate in 2027.
 
