@@ -8,7 +8,7 @@ label: "Experiments / AI"
 readTime: "5 min"
 excerpt: "Forty skills announced at launch, rules loaded twice and personal connectors in a coding session: what I found when I measured what my agents carry before their first action."
 seoTitle: "AI agent context: measuring what agents load at startup"
-seoDescription: "40 announced skills, duplicated instructions, 75,000 tokens before any work: how I measure and trim the starting context of my agents."
+seoDescription: "Up to 48 announced skills, duplicated instructions, a 75,000-token first request: how I measure and trim the starting context of my agents."
 heroImage: "/blog/contexte-depart-agents/cover.webp"
 heroImageAlt: "The engineer in a red plaid shirt holds his head beside a terminal crushed by a stack of cards, a gauge in the red and the number 40 crossed out and replaced by 10"
 ---
@@ -39,7 +39,7 @@ On the Codex side, it was even better. It had up to 41 skills, with the connecto
 And the worst part is that nobody decided this. It happened little by little, one installation after another, like a garage you fill up while telling yourself you will sort it out in the spring.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/contexte-depart-agents/starting-context-en.svg" aria-label="Open the diagram full size"><img src="/blog/contexte-depart-agents/starting-context-en.svg" alt="Before and after diagram: before, a factory agent receives around forty skills and personal connectors; after, it receives the profile for its role and its project" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/contexte-depart-agents/starting-context-en.svg" title="Open the diagram full size"><img src="/blog/contexte-depart-agents/starting-context-en.svg" alt="Before and after diagram: before, a factory agent receives around forty skills and personal connectors; after, it receives the profile for its role and its project" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>The same agent, before and after sorting.</figcaption>
 </figure>
 

@@ -48,7 +48,7 @@ Ce qui m’a décidé, c’est [la gestion des threads](https://github.com/pingd
 Chez moi presque tout finit en PR, donc le rangement devrait se faire sans que j’y pense. Et c’est tout ce que je lui demande.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/workflow-agentic-t3code/thread-states-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/workflow-agentic-t3code/thread-states-fr.svg" alt="Schéma : un thread actif part vers Settled quand sa PR est fusionnée, ou vers Snoozed quand le sujet est reporté, et revient dans les actifs si un message arrive ou si l’agent a une question" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/workflow-agentic-t3code/thread-states-fr.svg" title="Ouvrir le schéma en grand"><img src="/blog/workflow-agentic-t3code/thread-states-fr.svg" alt="Schéma : un thread actif part vers Settled quand sa PR est fusionnée, ou vers Snoozed quand le sujet est reporté, et revient dans les actifs si un message arrive, si l’agent a une question ou à la date choisie" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Fini ou reporté : deux états que je gérais de tête.</figcaption>
 </figure>
 
@@ -67,6 +67,6 @@ J’ai aussi pris la version nightly, installée avec Nix depuis GitHub. Le proj
 
 Les agents de ma factory n’apparaissent pas d’eux-mêmes dans T3 Code. Il faut donc que je choisisse lesquels méritent un thread, et je pencherais pour ceux qui attendent une décision de ma part. Il faut aussi que j’active le nettoyage des copies de travail et que je lui donne une règle, sinon les 64 de tout à l’heure seront encore là à Noël prochain, avec des petits frères.
 
-Pour l’administratif, la compta et les tâches de tous les jours, je prépare un autre agent, [Hermes](https://github.com/NousResearch/hermes-agent), qui aura sa propre machine.
+Pour l’administratif, la compta et les tâches de tous les jours, je prépare un autre agent, [Hermes](https://github.com/NousResearch/hermes-agent), qui vivra sur une machine à part, avec son propre compte.
 
 Au moment où j’écris, le 25 décembre, T3 Code est installé, il voit mes deux abonnements, et la bascule de mes projets est la prochaine étape. Dans quelques semaines, je referai le comptage de la veille de Noël, dans T3 Code cette fois : combien de threads ouverts, combien rangés, et combien de copies de travail pour des PR déjà fusionnées.

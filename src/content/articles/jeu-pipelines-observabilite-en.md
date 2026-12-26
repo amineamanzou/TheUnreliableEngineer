@@ -43,7 +43,7 @@ The first playable version arrived on 2 October, and by the next day there was a
 That is what I like about a simulation engine. It forces you to write down in black and white things you thought were obvious, and then it applies your omissions to the letter, without the slightest mercy.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/jeu-pipelines-observabilite/pipeline-choices-en.svg" aria-label="Open the diagram full size"><img src="/blog/jeu-pipelines-observabilite/pipeline-choices-en.svg" alt="Diagram of a game pipeline: two client applications send their messages to a filter and a router that share limited capacity, before the analysis" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/jeu-pipelines-observabilite/pipeline-choices-en.svg" title="Open the diagram full size"><img src="/blog/jeu-pipelines-observabilite/pipeline-choices-en.svg" alt="Diagram of a game pipeline: two client applications send their messages to a filter and then a router, before an analysis with limited capacity" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Two clients share limited capacity, and it is up to you to choose what to keep.</figcaption>
 </figure>
 

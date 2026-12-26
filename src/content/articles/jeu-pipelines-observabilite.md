@@ -43,7 +43,7 @@ La première version jouable est arrivée le 2 octobre, et dès le lendemain il 
 C’est ce que j’aime avec un moteur de simulation. Il t’oblige à écrire noir sur blanc des choses que tu croyais évidentes, et ensuite il applique tes oublis à la lettre, sans la moindre pitié.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/jeu-pipelines-observabilite/pipeline-choices-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/jeu-pipelines-observabilite/pipeline-choices-fr.svg" alt="Schéma d’un pipeline de jeu : deux applications clientes envoient leurs messages vers un filtre et un routeur qui partagent une capacité limitée, avant l’analyse" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/jeu-pipelines-observabilite/pipeline-choices-fr.svg" title="Ouvrir le schéma en grand"><img src="/blog/jeu-pipelines-observabilite/pipeline-choices-fr.svg" alt="Schéma d’un pipeline de jeu : deux applications clientes envoient leurs messages vers un filtre puis un routeur, avant une analyse à capacité limitée" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Deux clients se partagent une capacité limitée, et c’est à toi de choisir ce qu’on garde.</figcaption>
 </figure>
 

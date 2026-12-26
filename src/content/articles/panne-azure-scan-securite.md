@@ -35,7 +35,7 @@ L’impact commence à 17 h 20 UTC. La première alerte tombe cinq minutes plus 
 Bah non, car il faut maintenant passer cette procédure partout. À 23 h 46, un tiers des machines touchées est revenu. Il faut attendre 4 h 30 du matin pour en retrouver environ 99 %, et c’est seulement à 11 h 55 que Microsoft déclare tout le stockage disponible. Au final, comprendre le problème a pris environ deux heures, et réparer la flotte a mangé le reste de la nuit. J’ai une pensée pour ceux qui l’ont passée à regarder un pourcentage grimper.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/panne-azure-scan-securite/outage-chain-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/panne-azure-scan-securite/outage-chain-fr.svg" alt="Schéma de la chaîne : un scan de sécurité autorisé déclenche un défaut ancien, l’agent de gestion s’arrête, la plateforme retire les serveurs par précaution, le stockage ne répond plus" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/panne-azure-scan-securite/outage-chain-fr.svg" title="Ouvrir le schéma en grand"><img src="/blog/panne-azure-scan-securite/outage-chain-fr.svg" alt="Schéma de la chaîne : un scan de sécurité autorisé déclenche un défaut ancien, l’agent de gestion s’arrête, la plateforme retire les serveurs par précaution, le stockage ne répond plus" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Quatre maillons, et chacun se défend quand on le regarde seul.</figcaption>
 </figure>
 

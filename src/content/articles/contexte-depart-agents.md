@@ -8,7 +8,7 @@ label: "Expérimentations / IA"
 readTime: "5 min"
 excerpt: "Quarante skills annoncés au départ, des règles chargées en double et des connecteurs personnels dans une session de code : ce que j’ai trouvé en mesurant ce que mes agents portent avant leur première action."
 seoTitle: "Contexte des agents IA : mesurer ce qu’ils chargent au départ"
-seoDescription: "40 skills annoncés, des instructions en double, 75 000 tokens avant de travailler : comment je mesure et je réduis le contexte de départ de mes agents."
+seoDescription: "Jusqu’à 48 skills annoncés, des instructions en double, une première requête de 75 000 tokens : comment je mesure et je réduis le contexte de départ de mes agents."
 heroImage: "/blog/contexte-depart-agents/cover.webp"
 heroImageAlt: "L’ingénieur en chemise à carreaux rouges se tient la tête à côté d’un terminal écrasé par une pile de fiches, d’une jauge dans le rouge et du nombre 40 barré, remplacé par 10"
 ---
@@ -39,7 +39,7 @@ Côté Codex, c’était encore mieux. Il avait jusqu’à 41 skills, avec les c
 Et le pire, c’est que personne n’a décidé ça. C’est arrivé petit à petit, une installation après l’autre, comme un garage qu’on remplit en se disant qu’on triera au printemps.
 
 <figure class="explanatory-diagram">
-  <a href="/blog/contexte-depart-agents/starting-context-fr.svg" aria-label="Ouvrir le schéma en grand"><img src="/blog/contexte-depart-agents/starting-context-fr.svg" alt="Schéma avant et après : avant, un agent de la factory reçoit une quarantaine de skills et des connecteurs personnels ; après, il reçoit le profil de son rôle et de son projet" width="720" height="405" loading="lazy" decoding="async" /></a>
+  <a href="/blog/contexte-depart-agents/starting-context-fr.svg" title="Ouvrir le schéma en grand"><img src="/blog/contexte-depart-agents/starting-context-fr.svg" alt="Schéma avant et après : avant, un agent de la factory reçoit une quarantaine de skills et des connecteurs personnels ; après, il reçoit le profil de son rôle et de son projet" width="720" height="405" loading="lazy" decoding="async" /></a>
   <figcaption>Le même agent, avant et après le tri.</figcaption>
 </figure>
 
