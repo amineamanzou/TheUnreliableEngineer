@@ -30,8 +30,9 @@
   <text x="270" y="440" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">PR fusionnée ou fermée</text>
   <text x="270" y="476" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">ou 7 jours sans activité</text>
   <text x="1330" y="440" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="end">pas maintenant</text>
-  <text x="800" y="560" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">un message, une question</text>
-  <text x="800" y="594" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">ou la date choisie</text>
+  <text x="1330" y="476" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="end">jusqu’à la date choisie</text>
+  <text x="800" y="560" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">un message</text>
+  <text x="800" y="594" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">ou une question</text>
   <text x="800" y="628" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">le ramène</text>
   <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Source : documentation de T3 Code, décembre 2026.</text>
 </svg>
