@@ -34,7 +34,8 @@ to this repository are publicly readable before they appear on the website.
 
 GitHub Actions validates the site and builds, scans, signs, and publishes an
 immutable production image to GHCR. Runtime promotion is managed outside this
-repository. GitHub Pages previews use the separate Pages workflow.
+repository. A preproduction environment validates each candidate before it
+reaches `main`.
 
 Browser observability and product analytics use explicit visitor consent. See
 `.env.example` for the public build configuration and the website privacy pages

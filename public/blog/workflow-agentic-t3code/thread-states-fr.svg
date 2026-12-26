@@ -14,8 +14,8 @@
   <text x="800.0" y="319.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">Active</text>
   <text x="800.0" y="359.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">je travaille dessus</text>
   <rect x="80" y="560" width="520" height="170" rx="20" fill="#2faa67"/>
-  <text x="340.0" y="639.0" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">Settled</text>
-  <text x="340.0" y="679.0" fill="#fff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">fini, toujours consultable</text>
+  <text x="340.0" y="639.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">Settled</text>
+  <text x="340.0" y="679.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">fini, toujours consultable</text>
   <rect x="1000" y="560" width="520" height="170" rx="20" fill="#f4efe5"/>
   <text x="1260.0" y="639.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">Snoozed</text>
   <text x="1260.0" y="679.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">reporté à plus tard</text>
