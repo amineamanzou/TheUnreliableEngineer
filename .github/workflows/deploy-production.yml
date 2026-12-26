@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Weekly publication requests use the current Europe/Paris calendar date.
-    - cron: "15 4 * * 1"
+    # Weekly publication requests use the current Europe/Paris calendar date. Articles are dated on Thursdays.
+    - cron: "15 4 * * 4"
   workflow_dispatch:
     inputs:
       qualification_ref:
