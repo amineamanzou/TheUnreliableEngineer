@@ -243,8 +243,8 @@ try {
   });
 
   await page.goto(smokeUrl.href, { waitUntil: "networkidle", timeout: 30000 });
-  await page.locator("[data-rum-panel]").waitFor({ state: "visible" });
-  await page.waitForFunction(() => document.activeElement?.hasAttribute("data-rum-accept"));
+  await page.locator("[data-privacy-panel]").waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.activeElement?.id === "privacy-title");
 
   const scriptsBeforeConsent = [...javascriptRequests];
   await triggerPrivacySafeActions(page);
@@ -262,7 +262,7 @@ try {
   assert(runtimeConfig.service, "Enabled build has no browser service name");
   assert(runtimeConfig.version && /^[0-9a-f]{40}$/.test(runtimeConfig.version), "Enabled build service.version is not a 40-hex Git SHA");
 
-  await page.locator("[data-rum-accept]").click();
+  await page.locator("[data-privacy-accept]").click();
   await page.waitForFunction(() => document.cookie.includes("__rum_sid="), undefined, { timeout: 10000 });
   await triggerPrivacySafeActions(page);
   await waitForActions(endpointState);
@@ -293,9 +293,10 @@ try {
   assert(actionSpans.every((span) => span.attributes["page.route"] === "/"), "Privacy-safe action spans must use the closed page.route vocabulary");
   assertTransientPayloadPrivacy(endpointState.payloads, actionSpans);
 
-  await page.locator("[data-rum-settings]").click();
+  await page.locator("[data-privacy-settings]").click();
   const reloaded = page.waitForEvent("framenavigated");
-  await page.locator("[data-rum-withdraw]").click();
+  await page.locator("[data-rum-choice]").uncheck();
+  await page.locator("[data-privacy-save]").click();
   await reloaded;
   await page.waitForLoadState("networkidle");
 
@@ -328,9 +329,9 @@ try {
     };
   }, consentKeyPrefix);
   await blockedPage.goto(smokeUrl.href, { waitUntil: "networkidle", timeout: 30000 });
-  await blockedPage.locator("[data-rum-accept]").click();
+  await blockedPage.locator("[data-privacy-accept]").click();
   await blockedPage.waitForTimeout(500);
-  assert(await blockedPage.locator("[data-rum-panel]").isVisible(), "Failed grant persistence hid the consent panel");
+  assert(await blockedPage.locator("[data-privacy-panel]").isVisible(), "Failed grant persistence hid the consent panel");
   assert((await blockedPage.locator("[data-rum-status]").textContent())?.trim(), "Failed grant persistence did not show a message");
   assert(blockedEndpointState.requests.length === 0, "SDK started after grant persistence failed");
   assert(!(await blockedContext.cookies()).some((cookie) => cookie.name === sessionCookieName), "RUM cookie created after grant persistence failed");
@@ -341,9 +342,9 @@ try {
   const initFailureEndpointState = await installOtlpInterceptor(initFailurePage);
   await initFailurePage.goto(smokeUrl.href, { waitUntil: "networkidle", timeout: 30000 });
   await initFailurePage.route("**/_astro/*.js", (route) => route.abort("blockedbyclient"));
-  await initFailurePage.locator("[data-rum-accept]").click();
+  await initFailurePage.locator("[data-privacy-accept]").click();
   await initFailurePage.locator("[data-rum-status]").waitFor({ state: "visible" });
-  assert(await initFailurePage.locator("[data-rum-panel]").isVisible(), "SDK init failure did not reopen visible settings");
+  assert(await initFailurePage.locator("[data-privacy-panel]").isVisible(), "SDK init failure did not reopen visible settings");
   assert((await initFailurePage.locator("[data-rum-status]").textContent())?.trim(), "SDK init failure did not show a message");
   assert(initFailureEndpointState.requests.length === 0, "SDK init failure still attempted OTLP export");
   assert(!(await initFailureContext.cookies()).some((cookie) => cookie.name === sessionCookieName), "SDK init failure left a RUM cookie");
@@ -366,7 +367,7 @@ try {
     }));
   });
   await optOutPage.goto(smokeUrl.href, { waitUntil: "networkidle", timeout: 30000 });
-  assert(await optOutPage.locator("[data-rum-settings]").isVisible(), "Opt-out did not resolve to the denied settings state");
+  assert(await optOutPage.locator("[data-privacy-settings]").isVisible(), "Opt-out did not resolve to the denied settings state");
   assert(optOutEndpointState.requests.length === 0, "Local grant overrode the first-party opt-out fallback");
   assert(!(await optOutContext.cookies()).some((cookie) => cookie.name === sessionCookieName), "Opt-out priority still created a RUM cookie");
   await optOutContext.close();

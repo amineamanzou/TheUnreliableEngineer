@@ -50,16 +50,6 @@ async function installEndpointRoute(page, records) {
   });
 }
 
-async function resolveRumPromptIfPresent(page) {
-  const root = page.locator("[data-rum-consent]");
-  if (await root.count() === 0) return;
-  const panel = page.locator("[data-rum-panel]");
-  await panel.waitFor({ state: "visible", timeout });
-  assert(await page.locator("[data-analytics-panel]").isHidden(), "Product analytics opened before the Browser RUM decision closed");
-  await page.locator("[data-rum-decline]").click();
-  await panel.waitFor({ state: "hidden", timeout });
-}
-
 try {
   const browserUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
   const context = await browser.newContext({ userAgent: browserUserAgent });
@@ -81,13 +71,24 @@ try {
   await installEndpointRoute(page, requests);
 
   await page.goto(`${pageUrl}?utm_source=linkedin&utm_campaign=p2-qa&email=secret@example.test#private`, { waitUntil: "networkidle", timeout });
-  await resolveRumPromptIfPresent(page);
-  await page.locator("[data-analytics-panel]").waitFor({ state: "visible", timeout });
+  const panel = page.locator("[data-privacy-panel]");
+  await panel.waitFor({ state: "visible", timeout });
+  const combined = await page.locator("[data-rum-consent]").count() === 1;
+  assert(await panel.locator("input:checked").count() === 0, "A measurement was selected by default");
+  assert(await panel.locator("input[type=checkbox]").count() === (combined ? 2 : 1), "Incorrect measurement choices");
+  await panel.locator("[data-privacy-close]").click();
+  assert(await page.locator('[role="dialog"]:visible').count() === 0, "Another prompt opened after closing");
+  await page.locator("[data-privacy-settings]").click();
+  await page.keyboard.press("Escape");
+  assert(await panel.isHidden(), "Escape did not dismiss privacy settings");
+  await page.locator("[data-privacy-settings]").click();
   assert(requests.length === 0, "PostHog endpoint contacted before consent");
   assert(!scriptRequests.some((url) => url.includes("module.no-external")), "PostHog SDK chunk loaded before consent");
   assert(!(await context.cookies()).some((cookie) => cookie.name.startsWith("ph_")), "PostHog cookie created before consent");
 
-  await page.locator("[data-analytics-accept]").click();
+  await page.locator("[data-analytics-choice]").check();
+  await page.locator("[data-privacy-save]").click();
+  assert(await panel.isHidden(), "Saving opened a second consent prompt");
   await waitFor(() => scriptRequests.some((url) => url.includes("module.no-external")), "PostHog SDK chunk did not load after consent");
   await page.waitForTimeout(1500);
   if (!requests.some((request) => request.method === "POST")) {
@@ -236,9 +237,13 @@ try {
   assert(serialized.includes("25-64"), "Terminal query length bucket is missing from PostHog payload");
   assert(serialized.includes("p2-qa"), "Normalized campaign attribution is missing");
 
-  await page.locator("[data-analytics-settings]").click();
+  assert(!(await context.cookies()).some((cookie) => cookie.name === "__rum_sid"), "RUM started after analytics-only selection");
+  assert(!allRequests.some((url) => url.includes("otel.theunreliable.engineer.test")), "Analytics selection allowed RUM export");
+  await page.locator("[data-privacy-settings]").click();
+  assert(await page.locator("[data-analytics-choice]").isChecked(), "Saved analytics choice was lost");
+  await page.locator("[data-analytics-choice]").uncheck();
   const navigated = page.waitForEvent("framenavigated");
-  await page.locator("[data-analytics-withdraw]").click();
+  await page.locator("[data-privacy-save]").click();
   await navigated;
   await page.waitForLoadState("networkidle");
   const denied = await page.evaluate(() => {
@@ -249,6 +254,111 @@ try {
   assert(!(await context.cookies()).some((cookie) => cookie.name.startsWith("ph_")), "PostHog cookie remained after withdrawal");
   await context.close();
 
+  if (combined) {
+    // A visitor who answered only the old reliability prompt keeps that decision.
+    const legacy = await browser.newContext({ userAgent: browserUserAgent, viewport: { width: 360, height: 740 } });
+    await legacy.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, "webdriver", { configurable: true, get: () => false });
+    });
+    const mobile = await legacy.newPage();
+    const events = [];
+    await installEndpointRoute(mobile, events);
+    const rumRequests = [];
+    await mobile.route("https://otel.theunreliable.engineer.test/**", async (route) => {
+      rumRequests.push(route.request().method());
+      await route.fulfill({
+        status: 200,
+        headers: {
+          "access-control-allow-origin": new URL(pageUrl).origin,
+          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-headers": "content-type, x-api-key",
+        },
+        body: "{}",
+      });
+    });
+    await mobile.addInitScript(() => {
+      const key = "tue-browser-observability-consent-2026-07-10";
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ state: "granted", version: "2026-07-10" }));
+    });
+    await mobile.goto(new URL("/en/", pageUrl).href, { waitUntil: "networkidle", timeout });
+    assert(await mobile.locator("[data-rum-choice]").isChecked(), "Previous reliability consent was lost");
+    assert(!await mobile.locator("[data-analytics-choice]").isChecked(), "Previous reliability consent enabled analytics");
+    assert(events.length === 0, "Previous reliability consent triggered analytics");
+    assert(await mobile.locator("[data-privacy-panel]").evaluate((el) => el.scrollWidth <= el.clientWidth), "Privacy panel overflows on mobile");
+    await Promise.all([mobile.waitForEvent("framenavigated"), mobile.locator("[data-privacy-decline]").click()]);
+    await mobile.waitForLoadState("networkidle");
+    assert(await mobile.locator("[data-privacy-panel]").isHidden(), "Refusal did not survive reload");
+    assert(!(await legacy.cookies()).some((cookie) => cookie.name === "__rum_sid"), "Refusal left a RUM session");
+    await mobile.locator("[data-privacy-settings]").click();
+    assert(await mobile.locator("[data-privacy-panel] input:checked").count() === 0, "A choice survived reject all");
+    // Revoking one purpose in another tab must not be undone by this open panel.
+    await mobile.locator("[data-privacy-accept]").click();
+    await mobile.waitForFunction(() => document.cookie.includes("__rum_sid="), undefined, { timeout });
+    await waitFor(() => events.some((request) => request.method === "POST"), "Accept all did not start analytics");
+    await mobile.locator("[data-privacy-settings]").click();
+    const other = await legacy.newPage();
+    await installEndpointRoute(other, []);
+    await other.route("https://otel.theunreliable.engineer.test/**", (route) => route.abort());
+    await other.goto(pageUrl, { waitUntil: "networkidle", timeout });
+    await other.locator("[data-privacy-settings]").click();
+    await Promise.all([
+      mobile.waitForEvent("framenavigated"),
+      other.waitForEvent("framenavigated"),
+      other.locator("[data-privacy-decline]").click(),
+    ]);
+    await mobile.waitForLoadState("networkidle");
+    await other.close();
+    await mobile.locator("[data-privacy-settings]").click();
+    assert(!await mobile.locator("[data-analytics-choice]").isChecked(), "Other tab retained a revoked choice");
+    await mobile.locator("[data-rum-choice]").check();
+    await mobile.locator("[data-privacy-save]").click();
+    await mobile.waitForLoadState("networkidle");
+    const analyticsState = () => mobile.evaluate(() => JSON.parse(localStorage.getItem("tue-product-analytics-consent-2026-07-11"))?.state);
+    assert(await analyticsState() === "denied", "Saving in an older tab reversed an analytics refusal");
+
+    // One blocked refusal must neither keep RUM active nor restart analytics.
+    await mobile.locator("[data-privacy-settings]").click();
+    const previousPosts = events.length;
+    rumRequests.length = 0;
+    await mobile.locator("[data-privacy-accept]").click();
+    await waitFor(() => events.slice(previousPosts).some((event) => event.method === "POST"), "Analytics did not resume");
+    await waitFor(() => rumRequests.includes("POST"), "RUM was not active before partial withdrawal");
+    await mobile.locator("[data-privacy-settings]").click();
+    await mobile.evaluate(() => {
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith("tue-product-analytics-consent-")) throw new DOMException("Storage blocked", "SecurityError");
+        return set.call(this, key, value);
+      };
+      const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
+      Object.defineProperty(document, "cookie", {
+        get: cookie.get,
+        set(value) {
+          if (!value.startsWith("__product_analytics_optout=")) cookie.set.call(document, value);
+        },
+      });
+    });
+    const beforeWithdrawal = events.length;
+    await Promise.all([mobile.waitForEvent("framenavigated"), mobile.locator("[data-privacy-decline]").click()]);
+    await mobile.waitForLoadState("networkidle");
+    assert(await mobile.locator("[data-analytics-status]").isVisible(), "Partial withdrawal lost the warning");
+    assert(await mobile.locator("[data-privacy-panel]").isVisible(), "A failed refusal must remain visible");
+    await mobile.locator("[data-privacy-close]").click();
+    const baseline = rumRequests.length;
+    await mobile.evaluate(() => window.dispatchEvent(new ErrorEvent("error", { error: new Error("synthetic") })));
+    await mobile.waitForTimeout(6000); // Cover the same exporter window as the RUM smoke.
+    assert(rumRequests.length === baseline, "RUM continued after a partial refusal");
+    assert(events.length === beforeWithdrawal, "Analytics restarted after a partial refusal");
+    assert(!(await legacy.cookies()).some((cookie) => cookie.name === "__rum_sid"), "RUM cookie after partial refusal");
+    await mobile.locator("[data-privacy-settings]").click();
+    assert(await mobile.locator("[data-privacy-panel] input:checked").count() === 0, "A failed refusal restored a grant");
+    await mobile.locator("[data-privacy-save]").click();
+    await mobile.reload({ waitUntil: "networkidle", timeout });
+    assert(await analyticsState() === "denied" && await mobile.locator("[data-privacy-panel]").isHidden(),
+      "Retry after storage recovery did not save both refusals");
+    await legacy.close();
+  }
+
   const privacyContext = await browser.newContext({ userAgent: browserUserAgent });
   await privacyContext.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, "webdriver", { configurable: true, get: () => false });
@@ -258,9 +368,16 @@ try {
   const privacyRequests = [];
   await installEndpointRoute(privacyPage, privacyRequests);
   await privacyPage.goto(pageUrl, { waitUntil: "networkidle", timeout });
-  await resolveRumPromptIfPresent(privacyPage);
-  await privacyPage.locator("[data-analytics-settings]").click();
-  assert(await privacyPage.locator("[data-analytics-accept]").isDisabled(), "GPC did not disable analytics opt-in");
+  if (!combined) await privacyPage.locator("[data-privacy-settings]").click();
+  assert(await privacyPage.locator("[data-privacy-accept]").isDisabled() === !combined, "GPC must only block analytics");
+  assert(await privacyPage.locator("[data-analytics-choice]").isDisabled(), "GPC did not disable analytics opt-in");
+  if (combined) {
+    await privacyPage.evaluate(() => localStorage.setItem("tue-product-analytics-consent-2026-07-11", JSON.stringify({ state: "granted", version: "2026-07-11" })));
+    await privacyPage.reload({ waitUntil: "networkidle", timeout });
+    await privacyPage.locator("[data-privacy-save]").click();
+    assert(await privacyPage.evaluate(() => JSON.parse(localStorage.getItem("tue-product-analytics-consent-2026-07-11"))?.state === "granted"),
+      "Saving a separate choice under GPC changed a disabled preference");
+  }
   assert(privacyRequests.length === 0, "PostHog endpoint contacted under GPC");
   await privacyContext.close();
 

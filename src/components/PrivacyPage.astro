@@ -33,8 +33,7 @@ const copy = locale === "fr"
         { id: "droits", label: "Vos droits" },
         { id: "securite", label: "Sécurité et modifications" },
       ] satisfies LegalTocItem[],
-      manageRum: "Gérer la mesure de fiabilité",
-      manageAnalytics: "Gérer les analytics du site",
+      manage: "Gérer mes choix",
     }
   : {
       title: "Privacy policy",
@@ -58,8 +57,7 @@ const copy = locale === "fr"
         { id: "rights", label: "Your rights" },
         { id: "security", label: "Security and changes" },
       ] satisfies LegalTocItem[],
-      manageRum: "Manage reliability measurement",
-      manageAnalytics: "Manage website analytics",
+      manage: "Manage my choices",
     };
 ---
 
@@ -340,7 +338,6 @@ const copy = locale === "fr"
   )}
 
   <Fragment slot="actions">
-    {observabilityEnabled && <button class="button button-primary" type="button" data-open-rum-settings>{copy.manageRum}</button>}
-    {productAnalyticsEnabled && <button class="button button-secondary" type="button" data-open-analytics-settings>{copy.manageAnalytics}</button>}
+    {import.meta.env.BASE_URL === "/" && (observabilityEnabled || productAnalyticsEnabled) && <button class="button button-primary" type="button" data-open-privacy-settings>{copy.manage}</button>}
   </Fragment>
 </LegalPageLayout>
