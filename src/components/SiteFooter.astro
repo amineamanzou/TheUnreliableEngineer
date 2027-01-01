@@ -14,8 +14,8 @@ const privacyHref = assetPath(locale === "fr" ? "/confidentialite/" : "/en/priva
 const termsHref = assetPath(locale === "fr" ? "/conditions-utilisation/" : "/en/terms/");
 const deletionHref = assetPath(locale === "fr" ? "/suppression-des-donnees/" : "/en/data-deletion/");
 const copy = locale === "fr"
-  ? { privacy: "Confidentialité", terms: "Conditions", deletion: "Suppression des données", manage: "Gérer la mesure", home: "Accueil" }
-  : { privacy: "Privacy", terms: "Terms", deletion: "Data deletion", manage: "Manage measurement", home: "Home" };
+  ? { privacy: "Confidentialité", terms: "Conditions", deletion: "Suppression des données", manage: "Gérer mes choix", home: "Accueil" }
+  : { privacy: "Privacy", terms: "Terms", deletion: "Data deletion", manage: "Manage my choices", home: "Home" };
 ---
 
 <footer class="site-footer">
@@ -29,8 +29,7 @@ const copy = locale === "fr"
       <a href={privacyHref}>{copy.privacy}</a>
       <a href={termsHref}>{copy.terms}</a>
       <a href={deletionHref}>{copy.deletion}</a>
-      {observabilityEnabled && <button type="button" data-open-rum-settings>{copy.manage}</button>}
-      {productAnalyticsEnabled && <button type="button" data-open-analytics-settings>Analytics</button>}
+      {(observabilityEnabled || productAnalyticsEnabled) && <button type="button" data-open-privacy-settings>{copy.manage}</button>}
     </nav>
   </div>
 </footer>
