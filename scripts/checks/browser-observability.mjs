@@ -9,7 +9,8 @@ if (mode !== "off" && mode !== "on") {
 const root = process.cwd();
 const dist = join(root, "dist");
 const source = readFileSync(join(root, "src/scripts/browser-observability.ts"), "utf8");
-const component = readFileSync(join(root, "src/components/BrowserObservability.astro"), "utf8");
+const component = readFileSync(join(root, "src/components/BrowserObservability.astro"), "utf8")
+  + readFileSync(join(root, "src/scripts/privacy-choices.ts"), "utf8");
 const privacySource = readFileSync(join(root, "src/components/PrivacyPage.astro"), "utf8");
 const dockerfile = readFileSync(join(root, "Dockerfile"), "utf8");
 const deployWorkflow = readFileSync(join(root, ".github/workflows/deploy-production.yml"), "utf8");
@@ -50,12 +51,13 @@ for (const forbidden of ["event.message", "event.filename", "window.location.hre
 for (const gate of ["__rum_sid", "__rum_optout", "15 minutes", "4 hours", "30 days", "browser-public", "ClickStack", "JSON.stringify(decision)", "window.location.reload()"] ) {
   assert(component.includes(gate), `Consent gate is missing: ${gate}`);
 }
-assert(component.includes('if (readCookie(optOutCookie) === consentVersion) return "denied"'), "Verified opt-out must take priority over local consent");
+assert(component.includes('part.trim() === `${optOutCookie}=${version}`)) return "denied"'), "Verified opt-out must take priority over local consent");
 assert(component.includes('return readConsent() === state'), "Consent writes must be read back before SDK start");
-assert(component.includes('if (!writeConsent("granted"))'), "SDK start must stop when grant persistence fails");
-assert(component.includes('persisted && readConsent() === "denied"'), "Withdrawal reload requires a verified persisted denial");
+assert(component.includes('if (readConsent() !== "granted" && !writeConsent("granted"))'), "SDK start must stop when grant persistence fails");
+assert(component.includes('active && readConsent() === "denied"'), "Withdrawal reload requires a verified persisted denial");
 assert(component.includes("showSettings();"), "Initialization and persistence failures must leave visible settings");
-assert(component.includes("requestAnimationFrame(() => accept?.focus())"), "Initial consent must focus the primary choice");
+assert(component.includes('panel.querySelector<HTMLElement>("h2")!.focus()'), "Initial consent must focus the privacy heading");
+assert(component.includes("if (results.includes(false)) return;"), "A failed save must not start a new SDK");
 for (const disclosure of ["aucun corps de requête n’est journalisé", "transitoirement une URL complète", "user-agent", "taille d’écran", "événements techniques", "ingress first-party", "supprime avant stockage dans ClickStack", "request bodies are not logged", "transiently include a complete URL", "screen size", "before ClickStack storage"]) {
   assert(component.includes(disclosure) || privacySource.includes(disclosure), `Privacy disclosure is missing: ${disclosure}`);
 }
@@ -87,14 +89,14 @@ const privacyEn = readFileSync(join(dist, "en/privacy/index.html"), "utf8");
 if (mode === "off") {
   assert(!home.includes("data-rum-consent"), "Ordinary builds must not render the consent surface");
   assert(!home.includes("BrowserObservability.astro"), "Ordinary builds must not load the observability client entry");
-  assert(!home.includes("data-open-rum-settings"), "Ordinary builds must not render a dead measurement control");
+  assert(!home.includes("data-rum-choice") && (!home.includes("data-open-privacy-settings") || home.includes("data-analytics-consent")), "Ordinary builds must not render a dead measurement control");
 } else {
   for (const expected of ["data-rum-consent", "the-unreliable-engineer-frontend", "web-frontend", "theunreliable.engineer", "browser-public"]) {
     assert(home.includes(expected) || source.includes(expected), `Enabled build is missing: ${expected}`);
   }
   assert(privacyFr.includes("Politique de confidentialité"), "French privacy page is missing");
   assert(privacyEn.includes("Privacy policy"), "English privacy page is missing");
-  assert(privacyFr.includes("data-open-rum-settings"), "Privacy page must expose a persistent consent control");
+  assert(privacyFr.includes("data-open-privacy-settings") && privacyEn.includes("data-open-privacy-settings"), "Privacy page must expose a persistent consent control");
 
   const assetsDir = join(dist, "_astro");
   const jsAssets = existsSync(assetsDir) ? readdirSync(assetsDir).filter((file) => file.endsWith(".js")) : [];

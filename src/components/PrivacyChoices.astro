@@ -1,0 +1,54 @@
+---
+import type { Locale } from "../data/i18n";
+
+type Props = { locale: Locale; settingsOnly: boolean };
+const { locale, settingsOnly } = Astro.props;
+const copy = locale === "fr"
+  ? {
+      title: "Vos choix de confidentialité",
+      intro: "Ces mesures sont facultatives. Vous pouvez modifier vos choix à tout moment.",
+      accept: "Tout accepter",
+      decline: "Tout refuser",
+      save: "Enregistrer mes choix",
+      settings: "Confidentialité",
+      close: "Fermer sans modifier mes choix",
+      privacy: "Lire la notice de confidentialité",
+    }
+  : {
+      title: "Your privacy choices",
+      intro: "These measurements are optional. You can change your choices at any time.",
+      accept: "Accept all",
+      decline: "Reject all",
+      save: "Save my choices",
+      settings: "Privacy",
+      close: "Close without changing my choices",
+      privacy: "Read the privacy notice",
+    };
+---
+
+<aside class="observability-consent" data-privacy-root data-settings-only={settingsOnly ? "true" : undefined}>
+  <button class="observability-settings" type="button" data-privacy-settings hidden>{copy.settings}</button>
+  <section class="observability-panel" role="dialog" aria-labelledby="privacy-title" aria-describedby="privacy-intro" data-privacy-panel hidden>
+    <div class="terminal-bar" aria-hidden="true">
+      <span></span><span></span><span></span><strong>privacy --settings</strong>
+    </div>
+    <div class="observability-panel-body">
+      <div class="observability-heading">
+        <h2 id="privacy-title" tabindex="-1">{copy.title}</h2>
+        <button class="observability-close" type="button" data-privacy-close aria-label={copy.close}>×</button>
+      </div>
+      <p id="privacy-intro">{copy.intro}</p>
+      <slot />
+      <p><a href={locale === "fr" ? "/confidentialite/" : "/en/privacy/"}>{copy.privacy}</a></p>
+      <div class="observability-actions">
+        <button class="button button-secondary" type="button" data-privacy-decline>{copy.decline}</button>
+        <button class="button button-secondary" type="button" data-privacy-accept>{copy.accept}</button>
+        <button class="button button-primary" type="button" data-privacy-save>{copy.save}</button>
+      </div>
+    </div>
+  </section>
+</aside>
+
+<script>
+  import "../scripts/privacy-choices";
+</script>

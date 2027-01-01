@@ -2162,9 +2162,17 @@ h1 {
   bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 100;
   width: min(560px, calc(100vw - 36px));
+  pointer-events: none;
+}
+
+.observability-consent > * {
+  pointer-events: auto;
 }
 
 .observability-panel {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 6px solid var(--ink);
   background: var(--paper);
   box-shadow: var(--shadow-yellow);
@@ -2200,13 +2208,33 @@ h1 {
   font-size: 0.9rem;
 }
 
-.observability-essential {
-  padding-left: 12px;
-  border-left: 5px solid var(--accent);
+.privacy-purpose {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
 }
 
-.observability-panel details {
-  margin-top: 16px;
+.privacy-purpose label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.privacy-purpose input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.privacy-purpose > p,
+.privacy-purpose details {
+  margin: 4px 0 0 32px;
+  font-size: 0.9rem;
 }
 
 .observability-panel summary {
@@ -2218,9 +2246,8 @@ h1 {
 }
 
 .observability-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
@@ -2231,9 +2258,17 @@ h1 {
   cursor: pointer;
 }
 
+.observability-actions .button-primary {
+  grid-column: 1 / -1;
+}
+
+.observability-actions .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .observability-close,
-.observability-settings,
-.observability-withdraw {
+.observability-settings {
   border: 4px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
@@ -2262,12 +2297,6 @@ h1 {
 
 .observability-settings[hidden] {
   display: none;
-}
-
-.observability-withdraw {
-  padding: 8px 10px;
-  border-width: 0 0 3px;
-  background: transparent;
 }
 
 .observability-status:empty {
@@ -2672,8 +2701,7 @@ h1 {
   display: none;
 }
 
-.legal-surface .observability-settings,
-.legal-surface .analytics-settings {
+.legal-surface .observability-settings {
   display: none !important;
 }
 
@@ -3087,9 +3115,12 @@ h1 {
     width: calc(100vw - 24px);
   }
 
+  .observability-actions .button {
+    padding: 4px;
+  }
+
   .observability-panel {
-    max-height: calc(100vh - 24px);
-    overflow-y: auto;
+    max-height: calc(100dvh - 24px);
   }
 
   .observability-panel-body {

@@ -46,6 +46,15 @@ if (mode === "off") {
   assert(html.some((row) => row.content.includes("data-analytics-consent")), "Consent UI is missing from enabled build");
   assert(html.some((row) => row.content.includes("data-page-type=\"article\"")), "Article page type is missing");
   assert(html.some((row) => row.content.includes("data-page-type=\"home\"")), "Home page type is missing");
+  for (const { file, content } of html.filter((row) => row.content.includes("data-analytics-consent"))) {
+    assert(countOccurrences(content, "data-privacy-panel") === 1, `${file} must have one privacy panel`);
+    assert(!/data-(rum|analytics)-panel/.test(content), `${file} still has separate prompts`);
+    for (const purpose of ["rum", "analytics"]) {
+      const expected = content.includes(`data-${purpose}-consent`) ? 1 : 0;
+      const inputs = content.match(new RegExp(`<input[^>]*data-${purpose}-choice[^>]*>`, "g")) ?? [];
+      assert(inputs.length === expected && inputs.every((input) => !input.includes("checked")), `${file}: invalid ${purpose} choice`);
+    }
+  }
   const offerPages = [
     ["offres/bilan-positionnement-freelance/index.html", "positioning_review", "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Rytny_Yre1wqvKXrSGN_RYY0tREhg1hLmzpKEX8m10n6R3KuWu8bC04wH68DVLp9ZnTJD2Sub", "Réserver un appel de cadrage"],
     ["en/offers/freelance-positioning-review/index.html", "positioning_review", "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Rytny_Yre1wqvKXrSGN_RYY0tREhg1hLmzpKEX8m10n6R3KuWu8bC04wH68DVLp9ZnTJD2Sub", "Book an intro call"],

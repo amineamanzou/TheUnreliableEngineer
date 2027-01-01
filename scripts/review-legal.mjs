@@ -67,16 +67,15 @@ try {
           .filter((href) => !href || !document.querySelector(href));
         const rumRoot = document.querySelector("[data-rum-consent]");
         const analyticsRoot = document.querySelector("[data-analytics-consent]");
-        const rumPanel = document.querySelector("[data-rum-panel]");
-        const analyticsPanel = document.querySelector("[data-analytics-panel]");
+        const privacyRoot = document.querySelector("[data-privacy-root]");
+        const panel = document.querySelector("[data-privacy-panel]");
         const h1Rect = h1s[0]?.getBoundingClientRect();
         const legalTag = document.querySelector(".legal-tag");
         const legalTagRect = legalTag?.getBoundingClientRect();
         const alternate = document.querySelector(".language-switch")?.getAttribute("href");
         const languageSwitch = document.querySelector(".language-switch");
         const languageSwitchVisible = languageSwitch ? getComputedStyle(languageSwitch).display !== "none" && languageSwitch.getBoundingClientRect().width > 0 : false;
-        const rumSettings = document.querySelector("[data-rum-settings]");
-        const analyticsSettings = document.querySelector("[data-analytics-settings]");
+        const settings = document.querySelector("[data-privacy-settings]");
         const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
         const bodyText = document.body.textContent ?? "";
         const topbarTargets = Array.from(document.querySelectorAll(".topbar a, .topbar button"))
@@ -124,11 +123,9 @@ try {
           canonical,
           hasRumRoot: Boolean(rumRoot),
           hasAnalyticsRoot: Boolean(analyticsRoot),
-          rumSettingsOnly: !rumRoot || rumRoot.getAttribute("data-settings-only") === "true",
-          analyticsSettingsOnly: !analyticsRoot || analyticsRoot.getAttribute("data-settings-only") === "true",
-          rumPanelHidden: !rumPanel || rumPanel.hasAttribute("hidden"),
-          analyticsPanelHidden: !analyticsPanel || analyticsPanel.hasAttribute("hidden"),
-          floatingSettingsHidden: (!rumSettings || getComputedStyle(rumSettings).display === "none") && (!analyticsSettings || getComputedStyle(analyticsSettings).display === "none"),
+          settingsOnly: !(rumRoot || analyticsRoot) || privacyRoot?.dataset.settingsOnly === "true",
+          panelHidden: !(rumRoot || analyticsRoot) || panel?.hidden === true,
+          floatingSettingsHidden: !settings || getComputedStyle(settings).display === "none",
           desktopTocVisible: compact || getComputedStyle(document.querySelector(".legal-toc-desktop")).display !== "none",
           mobileTocVisible: !compact || getComputedStyle(document.querySelector(".legal-toc-mobile")).display !== "none",
           hasPlaceholder: /\b(?:TODO|TBD|PLACEHOLDER)\b/i.test(bodyText),
@@ -153,8 +150,8 @@ try {
       assert(metrics.canonical === expectedCanonical, `${document.id} ${viewport.id}: canonical is wrong (${metrics.canonical}); build with SITE_URL=https://theunreliable.engineer before running review:legal`);
       assert(requiredConsent === "none" || requiredConsent === "analytics" || metrics.hasRumRoot, `${document.id} ${viewport.id}: Browser RUM consent root is required but absent`);
       assert(requiredConsent === "none" || requiredConsent === "rum" || metrics.hasAnalyticsRoot, `${document.id} ${viewport.id}: product analytics consent root is required but absent`);
-      assert(metrics.rumSettingsOnly && metrics.analyticsSettingsOnly, `${document.id} ${viewport.id}: consent component is not settings-only`);
-      assert(metrics.rumPanelHidden && metrics.analyticsPanelHidden, `${document.id} ${viewport.id}: a consent panel opened automatically`);
+      assert(metrics.settingsOnly, `${document.id} ${viewport.id}: consent component is not settings-only`);
+      assert(metrics.panelHidden, `${document.id} ${viewport.id}: a consent panel opened automatically`);
       assert(metrics.floatingSettingsHidden, `${document.id} ${viewport.id}: floating consent settings obstruct the legal page`);
       assert(metrics.desktopTocVisible && metrics.mobileTocVisible, `${document.id} ${viewport.id}: responsive TOC is unavailable`);
       assert(!metrics.hasPlaceholder, `${document.id} ${viewport.id}: placeholder copy is visible`);
@@ -174,18 +171,15 @@ try {
         assert(await details.getAttribute("open") !== null, `${document.id}: mobile TOC does not open`);
       }
 
-      if (document.id === "privacy-fr") {
-        for (const consent of [
-          { root: "[data-rum-consent]", trigger: "[data-open-rum-settings]", panel: "[data-rum-panel]", close: "[data-rum-close]" },
-          { root: "[data-analytics-consent]", trigger: "[data-open-analytics-settings]", panel: "[data-analytics-panel]", close: "[data-analytics-close]" },
-        ]) {
-          if (await page.locator(consent.root).count() === 0) continue;
-          const trigger = page.locator(`.site-footer ${consent.trigger}`);
-          const panel = page.locator(consent.panel);
+      if (document.id.startsWith("privacy-") && (metrics.hasRumRoot || metrics.hasAnalyticsRoot)) {
+        const triggers = page.locator("[data-open-privacy-settings]");
+        assert(await triggers.count() === 2, "Expected one settings button in the privacy notice and one in the footer");
+        for (const trigger of await triggers.all()) {
+          const panel = page.locator("[data-privacy-panel]");
           await trigger.click();
           assert(await panel.getAttribute("hidden") === null, `${document.id}: consent settings did not open`);
           assert(await panel.evaluate((node) => node.contains(document.activeElement)), `${document.id}: consent dialog did not receive focus`);
-          const closeButton = panel.locator(consent.close);
+          const closeButton = panel.locator("[data-privacy-close]");
           const closeBox = await closeButton.boundingBox();
           assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, `${document.id} ${viewport.id}: consent close target is below 44px`);
           await closeButton.click();
