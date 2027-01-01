@@ -12,6 +12,7 @@ const copy = locale === "fr"
       save: "Enregistrer mes choix",
       settings: "Confidentialité",
       close: "Fermer sans modifier mes choix",
+      saveFailed: "Impossible d’enregistrer ce choix. La mesure est suspendue sur cette page. Réessayez.",
       privacy: "Lire la notice de confidentialité",
     }
   : {
@@ -22,11 +23,12 @@ const copy = locale === "fr"
       save: "Save my choices",
       settings: "Privacy",
       close: "Close without changing my choices",
+      saveFailed: "This choice could not be saved. Measurement is paused on this page. Please try again.",
       privacy: "Read the privacy notice",
     };
 ---
 
-<aside class="observability-consent" data-privacy-root data-settings-only={settingsOnly ? "true" : undefined}>
+<aside class="observability-consent" data-privacy-root data-save-failed={copy.saveFailed} data-settings-only={settingsOnly ? "true" : undefined}>
   <button class="observability-settings" type="button" data-privacy-settings hidden>{copy.settings}</button>
   <section class="observability-panel" role="dialog" aria-labelledby="privacy-title" aria-describedby="privacy-intro" data-privacy-panel hidden>
     <div class="terminal-bar" aria-hidden="true">

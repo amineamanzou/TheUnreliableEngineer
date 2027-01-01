@@ -57,10 +57,13 @@ assert(component.includes('if (readConsent() !== "granted" && !writeConsent("gra
 assert(component.includes('active && readConsent() === "denied"'), "Withdrawal reload requires a verified persisted denial");
 assert(component.includes("showSettings();"), "Initialization and persistence failures must leave visible settings");
 assert(component.includes('panel.querySelector<HTMLElement>("h2")!.focus()'), "Initial consent must focus the privacy heading");
-const save = component.slice(component.indexOf("const results = choices.map"), component.indexOf("accept.addEventListener"));
-const failedSave = save.indexOf("if (results.includes(false)) return;");
-assert(failedSave >= 0 && failedSave < save.indexOf("window.location.reload()") && failedSave < save.indexOf("choice.start("),
-  "A failed save must prevent reload and SDK startup");
+const save = component.slice(component.indexOf("const failed = choices.filter"), component.indexOf("accept.addEventListener"));
+const retry = save.indexOf("tuePrivacyRetry: retry");
+assert(save.includes("if (failed.length > 0)") && retry >= 0 && retry < save.indexOf("window.location.reload()")
+  && save.indexOf("return;", retry) > retry && save.indexOf("return;", retry) < save.indexOf("choice.start("),
+  "A failed save must guard the reload before stopping a running SDK and must not start another");
+assert(component.includes("if (history.state?.tuePrivacyRetry) {\n    showSettings();\n    return;"),
+  "A failed withdrawal must restore the warning instead of restarting measurement");
 for (const disclosure of ["aucun corps de requête n’est journalisé", "transitoirement une URL complète", "user-agent", "taille d’écran", "événements techniques", "ingress first-party", "supprime avant stockage dans ClickStack", "request bodies are not logged", "transiently include a complete URL", "screen size", "before ClickStack storage"]) {
   assert(component.includes(disclosure) || privacySource.includes(disclosure), `Privacy disclosure is missing: ${disclosure}`);
 }

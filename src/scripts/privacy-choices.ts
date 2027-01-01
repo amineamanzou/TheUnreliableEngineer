@@ -63,6 +63,12 @@ function measurement(root: HTMLElement) {
 
   function refresh() {
     input.disabled = !rum && privacySignalEnabled();
+    if (history.state?.tuePrivacyRetry?.includes(data.measurement)) {
+      displayed = null;
+      input.checked = false;
+      status.textContent = root.closest<HTMLElement>("[data-privacy-root]")!.dataset.saveFailed!;
+      return;
+    }
     displayed = readConsent();
     input.checked = !input.disabled && displayed === "granted";
     status.textContent = input.disabled ? data.privacySignal! : "";
@@ -92,6 +98,9 @@ function measurement(root: HTMLElement) {
       const persisted = persistDenial();
       shutdown();
       if (!persisted || readConsent() !== "denied") {
+        // A full store may still allow the old grant to be removed.
+        try { localStorage.removeItem(key); } catch { /* Storage is unavailable. */ }
+        input.checked = false;
         status.textContent = (active && data.withdrawalUnavailable) || data.denialUnavailable!;
         return false;
       }
@@ -134,7 +143,7 @@ function measurement(root: HTMLElement) {
   window.addEventListener("storage", (event) => {
     if (event.key !== key && event.key !== null) return;
     refresh();
-    if (active && displayed === "denied") {
+    if (active && displayed !== "granted") {
       shutdown();
       window.location.reload();
     }
@@ -143,6 +152,8 @@ function measurement(root: HTMLElement) {
   refresh();
   return {
     input, refresh, save, start,
+    purpose: data.measurement!,
+    running: () => active,
     unresolved: () => !input.disabled && readConsent() === null,
     withdrawn: () => active && readConsent() === "denied",
   };
@@ -169,9 +180,21 @@ function setup(root: HTMLElement) {
   }
 
   function save(all?: boolean) {
-    const results = choices.map((choice) => choice.save(all));
-    // Reloading after a partial refusal could restart a previously granted SDK.
-    if (results.includes(false)) return;
+    const failed = choices.filter((choice) => !choice.save(all));
+    if (failed.length > 0) {
+      // Unloading stops RUM. Suppress stale grants and restore the warning on
+      // this history entry even when neither local storage nor cookies work.
+      const retry = failed.map((choice) => choice.purpose);
+      history.replaceState({ ...history.state, tuePrivacyRetry: retry }, "");
+      if (choices.some((choice) => choice.running())) window.location.reload();
+      return;
+    }
+    if (history.state?.tuePrivacyRetry) {
+      const state = { ...history.state };
+      delete state.tuePrivacyRetry;
+      history.replaceState(state, "");
+      for (const choice of choices) choice.refresh();
+    }
     if (choices.some((choice) => choice.withdrawn())) {
       window.location.reload();
       return;
@@ -195,6 +218,10 @@ function setup(root: HTMLElement) {
     });
   });
 
+  if (history.state?.tuePrivacyRetry) {
+    showSettings();
+    return;
+  }
   if (root.dataset.settingsOnly !== "true" && choices.some((choice) => choice.unresolved())) showSettings();
   else settings.hidden = false;
   for (const choice of choices) void choice.start(showSettings);

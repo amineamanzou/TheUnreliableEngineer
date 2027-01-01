@@ -263,9 +263,19 @@ try {
     const mobile = await legacy.newPage();
     const events = [];
     await installEndpointRoute(mobile, events);
-    await mobile.route("https://otel.theunreliable.engineer.test/**", (route) => route.fulfill({
-      status: 200, headers: { "access-control-allow-origin": "*" }, body: "{}",
-    }));
+    const rumRequests = [];
+    await mobile.route("https://otel.theunreliable.engineer.test/**", async (route) => {
+      rumRequests.push(route.request().method());
+      await route.fulfill({
+        status: 200,
+        headers: {
+          "access-control-allow-origin": new URL(pageUrl).origin,
+          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-headers": "content-type, x-api-key",
+        },
+        body: "{}",
+      });
+    });
     await mobile.addInitScript(() => {
       const key = "tue-browser-observability-consent-2026-07-10";
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ state: "granted", version: "2026-07-10" }));
@@ -306,10 +316,13 @@ try {
     const analyticsState = () => mobile.evaluate(() => JSON.parse(localStorage.getItem("tue-product-analytics-consent-2026-07-11"))?.state);
     assert(await analyticsState() === "denied", "Saving in an older tab reversed an analytics refusal");
 
-    // If just one refusal cannot be saved, a reload would restart that SDK.
+    // One blocked refusal must neither keep RUM active nor restart analytics.
     await mobile.locator("[data-privacy-settings]").click();
+    const previousPosts = events.length;
+    rumRequests.length = 0;
     await mobile.locator("[data-privacy-accept]").click();
-    await mobile.waitForLoadState("networkidle");
+    await waitFor(() => events.slice(previousPosts).some((event) => event.method === "POST"), "Analytics did not resume");
+    await waitFor(() => rumRequests.includes("POST"), "RUM was not active before partial withdrawal");
     await mobile.locator("[data-privacy-settings]").click();
     await mobile.evaluate(() => {
       const set = Storage.prototype.setItem;
@@ -325,10 +338,24 @@ try {
         },
       });
     });
-    await mobile.locator("[data-privacy-decline]").click();
+    const beforeWithdrawal = events.length;
+    await Promise.all([mobile.waitForEvent("framenavigated"), mobile.locator("[data-privacy-decline]").click()]);
     await mobile.waitForLoadState("networkidle");
-    assert(await mobile.locator("[data-analytics-status]").isVisible(), "Partial withdrawal silently reloaded");
+    assert(await mobile.locator("[data-analytics-status]").isVisible(), "Partial withdrawal lost the warning");
     assert(await mobile.locator("[data-privacy-panel]").isVisible(), "A failed refusal must remain visible");
+    await mobile.locator("[data-privacy-close]").click();
+    const baseline = rumRequests.length;
+    await mobile.evaluate(() => window.dispatchEvent(new ErrorEvent("error", { error: new Error("synthetic") })));
+    await mobile.waitForTimeout(6000); // Cover the same exporter window as the RUM smoke.
+    assert(rumRequests.length === baseline, "RUM continued after a partial refusal");
+    assert(events.length === beforeWithdrawal, "Analytics restarted after a partial refusal");
+    assert(!(await legacy.cookies()).some((cookie) => cookie.name === "__rum_sid"), "RUM cookie after partial refusal");
+    await mobile.locator("[data-privacy-settings]").click();
+    assert(await mobile.locator("[data-privacy-panel] input:checked").count() === 0, "A failed refusal restored a grant");
+    await mobile.locator("[data-privacy-save]").click();
+    await mobile.reload({ waitUntil: "networkidle", timeout });
+    assert(await analyticsState() === "denied" && await mobile.locator("[data-privacy-panel]").isHidden(),
+      "Retry after storage recovery did not save both refusals");
     await legacy.close();
   }
 
