@@ -25,6 +25,7 @@ function measurement(root: HTMLElement) {
   const key = rum ? `tue-browser-observability-consent-${version}` : `tue-product-analytics-consent-${version}`;
   const optOutCookie = rum ? "__rum_optout" : "__product_analytics_optout";
   let active = false;
+  let displayed: ConsentState | null = null;
   let shutdown = rum ? deleteRumCookie : () => {};
 
   function readConsent(): ConsentState | null {
@@ -62,12 +63,25 @@ function measurement(root: HTMLElement) {
 
   function refresh() {
     input.disabled = !rum && privacySignalEnabled();
-    input.checked = !input.disabled && readConsent() === "granted";
+    displayed = readConsent();
+    input.checked = !input.disabled && displayed === "granted";
     status.textContent = input.disabled ? data.privacySignal! : "";
   }
 
   function save(all?: boolean) {
-    const grant = (all ?? input.checked) && (rum || !privacySignalEnabled());
+    // A privacy signal suppresses analytics without rewriting a previous choice.
+    if (!rum && privacySignalEnabled() && all !== false) {
+      refresh();
+      return true;
+    }
+    // Never re-grant an unchanged checkbox revoked in another tab, even if the
+    // storage event has not arrived yet (or the refusal used a cookie).
+    if (all === undefined && displayed === "granted" && input.checked && readConsent() !== "granted") {
+      refresh();
+      shutdown();
+      return true;
+    }
+    const grant = all ?? input.checked;
     if (grant) {
       if (readConsent() !== "granted" && !writeConsent("granted")) {
         input.checked = false;
@@ -117,6 +131,15 @@ function measurement(root: HTMLElement) {
     }
   }
 
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key && event.key !== null) return;
+    refresh();
+    if (active && displayed === "denied") {
+      shutdown();
+      window.location.reload();
+    }
+  });
+
   refresh();
   return {
     input, refresh, save, start,
@@ -147,12 +170,12 @@ function setup(root: HTMLElement) {
 
   function save(all?: boolean) {
     const results = choices.map((choice) => choice.save(all));
-    // A verified withdrawal must stop the running SDK even if the other grant failed.
+    // Reloading after a partial refusal could restart a previously granted SDK.
+    if (results.includes(false)) return;
     if (choices.some((choice) => choice.withdrawn())) {
       window.location.reload();
       return;
     }
-    if (results.includes(false)) return;
     close();
     for (const choice of choices) void choice.start(showSettings);
   }
